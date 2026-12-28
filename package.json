@@ -5,5 +5,15 @@
   "scripts": {
     "smoke": "esbuild src/data/types.ts --bundle --format=esm --outfile=.tmp/engine.mjs --log-level=error && node scripts/smoke-sim.mjs"
   },
-  "devDependencies": { "esbuild": "^0.25.0" }
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^7.1.2",
+    "vite": "^5.4.21"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  }
 }

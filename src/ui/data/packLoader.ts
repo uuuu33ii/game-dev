@@ -1,8 +1,8 @@
 // 内容包装载：聚合全部 pack JSON 供引擎调度（后续可改 async 按需加载）
-import career from '../data/packs/career.json'
-import school from '../data/packs/school.json'
-import romance from '../data/packs/romance.json'
-import random from '../data/packs/random.json'
+import career from '../../data/packs/career.json'
+import school from '../../data/packs/school.json'
+import romance from '../../data/packs/romance.json'
+import random from '../../data/packs/random.json'
 import type { GameEvent, EndingDef } from '../data/types'
 import endingsJson from '../../../src/data/endings.json'
 
