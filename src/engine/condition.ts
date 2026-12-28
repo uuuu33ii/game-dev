@@ -30,5 +30,10 @@ export function evalCondition(c: ConditionExpr | undefined, s: GameState): boole
     if (c.flag.has?.some((f) => !s.flags[f])) return false;
     if (c.flag.not?.some((f) => s.flags[f])) return false;
   }
+  if (c.year_window) {
+    // 目标事件在本 age 已触发过 → 本事件本年不触发（同年互斥）
+    const lastAge = s.eventYears?.[c.year_window.exclude_same_year_as];
+    if (lastAge === s.age) return false;
+  }
   return true;
 }

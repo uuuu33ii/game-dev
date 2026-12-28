@@ -4,5 +4,5 @@ export type { GameState, TimelineEntry, LifeStage } from "./state";
 export { pickEvents, applyChoice, advanceYear } from "./event-engine";
 export { evalCondition } from "./condition";
 export { applyEffects } from "./effect";
-export { checkEnding, isNaturalDeath, DEFAULT_MAX_AGE } from "./ending";
+export { checkEnding, checkEndingOnDeath, isNaturalDeath, DEFAULT_MAX_AGE } from "./ending";
 export { saveGame, loadGame, listSlots, deleteSlot } from "./save";

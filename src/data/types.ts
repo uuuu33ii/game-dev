@@ -7,6 +7,8 @@ export interface ConditionExpr {
   attr?: Record<string, AttrCond>;
   flag?: { has?: string[]; not?: string[] };
   age?: { gte?: number; lte?: number; eq?: number };
+  /** 同年互斥：目标事件在本年龄（year）已触发过则本事件不触发（M3 hp_checkup_warning × random_health_shadow） */
+  year_window?: { exclude_same_year_as: string };
   all?: ConditionExpr[];
   any?: ConditionExpr[];
   not?: ConditionExpr;
@@ -42,8 +44,32 @@ export interface GameEvent {
   priority?: number;
   weight?: number;
   once?: boolean;
+  /** 表情差分（校验层五枚举：neutral/hesitate/joy/sad/worried；渲染层别名经 resolveEmotion 归一，见 data/emotion.ts） */
+  emotion?: string;
+  /** 场景差分卡（首批合法值仅 report_card），渲染按「有 scene 且图集有切片→差分，否则回退默认」 */
+  scene?: string;
+  /** 事件级音效预标 key（AudioEngine 按 key 表解析） */
+  sfx?: string;
+  /** 条件加权：conditions 满足时 weight 额外 +value（M3 md_empty_award reputation≥45 加权） */
+  weightBonus?: { conditions: ConditionExpr; value: number };
+  /** M4 插图分类（缺省时 UI 回退纯文字弹窗，见 TDD §3） */
+  illustration?: IllustrationKind;
   options: EventOption[];
 }
+
+export type IllustrationKind = "opportunity" | "crisis" | "turning" | "daily";
+
+/** M4 成就定义（条件口径复用 ConditionExpr，见 TDD §4） */
+export interface Achievement {
+  id: string;              // ach_ 前缀
+  priority: number;
+  hidden?: boolean;
+  name?: string;           // UI 展示名（缺省回退 id）
+  desc?: string;
+  conditions: ConditionExpr;
+}
+
+export interface UnlockedAchievement { id: string; age: number; }
 
 export interface EventPack {
   pack: string;
@@ -61,5 +87,5 @@ export * from "../engine/state";
 export { pickEvents, applyChoice, advanceYear, TickResult } from "../engine/event-engine";
 export { evalCondition } from "../engine/condition";
 export { applyEffects } from "../engine/effect";
-export { checkEnding, isNaturalDeath, DEFAULT_MAX_AGE } from "../engine/ending";
+export { checkEnding, checkEndingOnDeath, isNaturalDeath, DEFAULT_MAX_AGE } from "../engine/ending";
 export { saveGame, loadGame, listSlots, deleteSlot } from "../engine/save";

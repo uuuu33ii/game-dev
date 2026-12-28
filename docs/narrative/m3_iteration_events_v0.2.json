@@ -1,0 +1,182 @@
+{
+  "pack": "m3_iteration",
+  "version": 1,
+  "note": "M3 事件与数值迭代 v0.2 冻结版（21 事件）。emotion 沿用五枚举 neutral/hesitate/joy/sad/worried；scene 首批合法值仅 report_card；sfx 为预标字段供导演增量。数值为叙事侧初稿，最终以架构师 ConditionExpr 转译+200 局冒烟回归为准。schema 兼容： GameEvent 基础字段 + optional emotion/scene/sfx。",
+  "events": [
+    { "id": "rep_award_project", "pack": "m3_iteration", "stage": ["youth", "adult"], "title": "ev.rep_award_project.title", "text": "ev.rep_award_project.text", "weight": 4, "emotion": "joy", "options": [
+      { "text": "opt.rep_award_project.a", "effects": [
+        { "type": "attr", "target": "reputation", "value": 5 },
+        { "type": "attr", "target": "mood", "value": 3 },
+        { "type": "log", "text": "log.rep_award_project.a" }
+      ]}
+    ]},
+    { "id": "rep_mentor_fame", "pack": "m3_iteration", "stage": ["adult"], "title": "ev.rep_mentor_fame.title", "text": "ev.rep_mentor_fame.text", "weight": 4, "emotion": "warm_joy", "emotion_note": "warm→joy 映射", "options": [
+      { "text": "opt.rep_mentor_fame.a", "effects": [
+        { "type": "attr", "target": "reputation", "value": 4 },
+        { "type": "attr", "target": "mood", "value": 2 },
+        { "type": "log", "text": "log.rep_mentor_fame.a" }
+      ]}
+    ]},
+    { "id": "rep_industry_panel", "pack": "m3_iteration", "stage": ["adult"], "title": "ev.rep_industry_panel.title", "text": "ev.rep_industry_panel.text", "weight": 3, "emotion": "hesitate", "options": [
+      { "text": "opt.rep_industry_panel.a", "effects": [
+        { "type": "attr", "target": "reputation", "value": 6 },
+        { "type": "attr", "target": "mood", "value": 2 },
+        { "type": "log", "text": "log.rep_industry_panel.a" }
+      ]},
+      { "text": "opt.rep_industry_panel.b", "effects": [
+        { "type": "log", "text": "log.rep_industry_panel.b" }
+      ]}
+    ]},
+    { "id": "rep_civil_honor", "pack": "m3_iteration", "stage": ["adult"], "title": "ev.rep_civil_honor.title", "text": "ev.rep_civil_honor.text", "weight": 3, "emotion": "joy", "options": [
+      { "text": "opt.rep_civil_honor.a", "effects": [
+        { "type": "attr", "target": "reputation", "value": 5 },
+        { "type": "money", "value": 8 },
+        { "type": "log", "text": "log.rep_civil_honor.a" }
+      ]}
+    ]},
+    { "id": "rep_freelance_folio", "pack": "m3_iteration", "stage": ["youth", "adult"], "title": "ev.rep_freelance_folio.title", "text": "ev.rep_freelance_folio.text", "weight": 3, "emotion": "joy", "sfx": "evt_special_folio", "options": [
+      { "text": "opt.rep_freelance_folio.a", "effects": [
+        { "type": "attr", "target": "reputation", "value": 5 },
+        { "type": "log", "text": "log.rep_freelance_folio.a" }
+      ]}
+    ]},
+    { "id": "rep_volunteer_press", "pack": "m3_iteration", "stage": ["teen", "youth", "adult", "senior"], "title": "ev.rep_volunteer_press.title", "text": "ev.rep_volunteer_press.text", "weight": 4, "once": false, "emotion": "warm_joy", "emotion_note": "warm→joy 映射", "options": [
+      { "text": "opt.rep_volunteer_press.a", "effects": [
+        { "type": "attr", "target": "reputation", "value": 3 },
+        { "type": "attr", "target": "mood", "value": 2 },
+        { "type": "log", "text": "log.rep_volunteer_press.a" }
+      ]}
+    ]},
+    { "id": "rep_gaokao_story", "pack": "m3_iteration", "stage": ["youth"], "title": "ev.rep_gaokao_story.title", "text": "ev.rep_gaokao_story.text", "weight": 4, "emotion": "joy", "scene": "report_card", "options": [
+      { "text": "opt.rep_gaokao_story.a", "effects": [
+        { "type": "attr", "target": "reputation", "value": 4 },
+        { "type": "attr", "target": "mood", "value": 3 },
+        { "type": "log", "text": "log.rep_gaokao_story.a" }
+      ]}
+    ]},
+    { "id": "rep_old_book_legend", "pack": "m3_iteration", "stage": ["senior"], "title": "ev.rep_old_book_legend.title", "text": "ev.rep_old_book_legend.text", "weight": 2, "conditions": { "flag": { "has": ["book_collection"] } }, "emotion": "hesitate", "sfx_note": "组合音 evt_judge_pass+evt_result_pos，细则随 JSON 附注定", "options": [
+      { "text": "opt.rep_old_book_legend.a", "effects": [
+        { "type": "attr", "target": "reputation", "value": 6 },
+        { "type": "attr", "target": "fate", "value": 3 },
+        { "type": "log", "text": "log.rep_old_book_legend.a" }
+      ]},
+      { "text": "opt.rep_old_book_legend.b", "effects": [
+        { "type": "attr", "target": "fate", "value": 1 },
+        { "type": "log", "text": "log.rep_old_book_legend.b" }
+      ]}
+    ]},
+
+    { "id": "eco_salary_year", "pack": "m3_iteration", "stage": ["youth", "adult", "senior"], "title": "ev.eco_salary_year.title", "text": "ev.eco_salary_year.text", "weight": 8, "once": false, "emotion": "neutral", "sfx": "evt_money_in", "ui_note": "年度角标+money 浮动动效（织梦者组件）", "options": [
+      { "text": "opt.eco_salary_year.a", "effects": [
+        { "type": "money", "value": 14 },
+        { "type": "log", "text": "log.eco_salary_year.a" }
+      ]}
+    ]},
+    { "id": "eco_rent_burden", "pack": "m3_iteration", "stage": ["youth", "adult", "senior"], "title": "ev.eco_rent_burden.title", "text": "ev.eco_rent_burden.text", "weight": 8, "once": false, "emotion": "worried", "sfx": "evt_money_out", "ui_note": "年度角标+money 浮动动效", "options": [
+      { "text": "opt.eco_rent_burden.a", "effects": [
+        { "type": "money", "value": -12 },
+        { "type": "log", "text": "log.eco_rent_burden.a" }
+      ]}
+    ]},
+    { "id": "eco_family_cost", "pack": "m3_iteration", "stage": ["adult", "senior"], "title": "ev.eco_family_cost.title", "text": "ev.eco_family_cost.text", "weight": 5, "once": false, "emotion": "sad", "sfx": "evt_money_out", "options": [
+      { "text": "opt.eco_family_cost.a", "effects": [
+        { "type": "money", "value": -5 },
+        { "type": "attr", "target": "mood", "value": -2 },
+        { "type": "log", "text": "log.eco_family_cost.a" }
+      ]},
+      { "text": "opt.eco_family_cost.b", "effects": [
+        { "type": "attr", "target": "reputation", "value": -2 },
+        { "type": "attr", "target": "mood", "value": 1 },
+        { "type": "log", "text": "log.eco_family_cost.b" }
+      ]}
+    ]},
+    { "id": "eco_medical_bill", "pack": "m3_iteration", "stage": ["youth", "adult", "senior"], "title": "ev.eco_medical_bill.title", "text": "ev.eco_medical_bill.text", "weight": 4, "once": false, "conditions": { "attr": { "health": { "lte": 40 } } }, "emotion": "worried", "sfx": "evt_money_out", "options": [
+      { "text": "opt.eco_medical_bill.a", "effects": [
+        { "type": "money", "value": -12 },
+        { "type": "attr", "target": "mood", "value": -3 },
+        { "type": "log", "text": "log.eco_medical_bill.a" }
+      ]}
+    ]},
+    { "id": "eco_side_hustle", "pack": "m3_iteration", "stage": ["youth", "adult"], "title": "ev.eco_side_hustle.title", "text": "ev.eco_side_hustle.text", "weight": 3, "once": false, "emotion": "worried", "sfx": "evt_money_in", "options": [
+      { "text": "opt.eco_side_hustle.a", "effects": [
+        { "type": "money", "value": 6 },
+        { "type": "attr", "target": "health", "value": -3 },
+        { "type": "log", "text": "log.eco_side_hustle.a" }
+      ]},
+      { "text": "opt.eco_side_hustle.b", "effects": [
+        { "type": "attr", "target": "mood", "value": 2 },
+        { "type": "log", "text": "log.eco_side_hustle.b" }
+      ]}
+    ]},
+    { "id": "eco_windfall_tax", "pack": "m3_iteration", "stage": ["youth", "adult", "senior"], "title": "ev.eco_windfall_tax.title", "text": "ev.eco_windfall_tax.text", "weight": 3, "once": false, "conditions": { "flag": { "has": ["windfall_received"] } }, "emotion": "sad", "sfx": "evt_money_out", "chain_note": "已确认：flag=windfall_received，由 random_lucky_windfall 挂载（架构师已改 pack）", "options": [
+      { "text": "opt.eco_windfall_tax.a", "effects": [
+        { "type": "money", "value": -5 },
+        { "type": "log", "text": "log.eco_windfall_tax.a" }
+      ]}
+    ]},
+
+    { "id": "hp_night_shift_legacy", "pack": "m3_iteration", "stage": ["adult"], "title": "ev.hp_night_shift_legacy.title", "text": "ev.hp_night_shift_legacy.text", "weight": 4, "once": false, "emotion": "worried", "sfx": "evt_result_neg", "ui_note": "health 属性条闪动", "options": [
+      { "text": "opt.hp_night_shift_legacy.a", "effects": [
+        { "type": "attr", "target": "health", "value": -8 },
+        { "type": "attr", "target": "mood", "value": -3 },
+        { "type": "log", "text": "log.hp_night_shift_legacy.a" }
+      ]}
+    ]},
+    { "id": "hp_old_injury", "pack": "m3_iteration", "stage": ["adult", "senior"], "title": "ev.hp_old_injury.title", "text": "ev.hp_old_injury.text", "weight": 3, "once": false, "emotion": "sad", "sfx": "evt_result_neg", "ui_note": "health 属性条闪动", "options": [
+      { "text": "opt.hp_old_injury.a", "effects": [
+        { "type": "attr", "target": "health", "value": -10 },
+        { "type": "money", "value": -6 },
+        { "type": "log", "text": "log.hp_old_injury.a" }
+      ]},
+      { "text": "opt.hp_old_injury.b", "effects": [
+        { "type": "attr", "target": "health", "value": -4 },
+        { "type": "log", "text": "log.hp_old_injury.b" }
+      ]}
+    ]},
+    { "id": "hp_streak_habit", "pack": "m3_iteration", "stage": ["youth", "adult"], "title": "ev.hp_streak_habit.title", "text": "ev.hp_streak_habit.text", "weight": 4, "once": false, "conditions": { "flag": { "has": ["overtime_streak"] } }, "emotion": "worried", "sfx": "evt_result_neg", "chain_note": "已确认：flag=overtime_streak，由 career_night_shift 选 a 挂载（架构师已改 pack）", "ui_note": "health 属性条闪动", "options": [
+      { "text": "opt.hp_streak_habit.a", "effects": [
+        { "type": "attr", "target": "health", "value": -6 },
+        { "type": "log", "text": "log.hp_streak_habit.a" }
+      ]},
+      { "text": "opt.hp_streak_habit.b", "effects": [
+        { "type": "attr", "target": "mood", "value": 3 },
+        { "type": "log", "text": "log.hp_streak_habit.b" }
+      ]}
+    ]},
+    { "id": "hp_checkup_warning", "pack": "m3_iteration", "stage": ["adult", "senior"], "title": "ev.hp_checkup_warning.title", "text": "ev.hp_checkup_warning.text", "weight": 3, "once": false, "conditions": { "attr": { "health": { "lte": 50 } }, "year_window": { "exclude_same_year_as": "random_health_shadow" } }, "emotion": "worried", "sfx": "evt_judge_fail", "mutex_note": "已确认并落地：引擎新增 year_window 同年互斥（state.eventYears 记录触发年）", "ui_note": "health/mood 属性条闪动", "options": [
+      { "text": "opt.hp_checkup_warning.a", "effects": [
+        { "type": "attr", "target": "health", "value": -5 },
+        { "type": "attr", "target": "mood", "value": -5 },
+        { "type": "log", "text": "log.hp_checkup_warning.a" }
+      ]},
+      { "text": "opt.hp_checkup_warning.b", "effects": [
+        { "type": "attr", "target": "mood", "value": -3 },
+        { "type": "log", "text": "log.hp_checkup_warning.b" }
+      ]}
+    ]},
+
+    { "id": "md_winter_echo", "pack": "m3_iteration", "stage": ["adult"], "title": "ev.md_winter_echo.title", "text": "ev.md_winter_echo.text", "weight": 3, "once": false, "conditions": { "flag": { "has": ["industry_winter_survived"] } }, "emotion": "sad", "sfx": "evt_result_neg", "ui_note": "mood 属性条闪动", "options": [
+      { "text": "opt.md_winter_echo.a", "effects": [
+        { "type": "attr", "target": "mood", "value": -8 },
+        { "type": "log", "text": "log.md_winter_echo.a" }
+      ]}
+    ]},
+    { "id": "md_friend_drift", "pack": "m3_iteration", "stage": ["youth", "adult", "senior"], "title": "ev.md_friend_drift.title", "text": "ev.md_friend_drift.text", "weight": 4, "once": false, "emotion": "sad", "sfx": "evt_result_neg", "ui_note": "mood 属性条闪动", "options": [
+      { "text": "opt.md_friend_drift.a", "effects": [
+        { "type": "attr", "target": "mood", "value": -6 },
+        { "type": "attr", "target": "reputation", "value": -2 },
+        { "type": "log", "text": "log.md_friend_drift.a" }
+      ]},
+      { "text": "opt.md_friend_drift.b", "effects": [
+        { "type": "attr", "target": "mood", "value": 2 },
+        { "type": "log", "text": "log.md_friend_drift.b" }
+      ]}
+    ]},
+    { "id": "md_empty_award", "pack": "m3_iteration", "stage": ["adult"], "title": "ev.md_empty_award.title", "text": "ev.md_empty_award.text", "weight": 3, "once": false, "conditions": { "attr": { "reputation": { "gte": 45 } } }, "emotion": "hesitate", "sfx": "evt_result_neu", "weightBonus": { "conditions": { "attr": { "reputation": { "gte": 45 } } }, "value": 3 }, "weight_note": "已确认并落地：引擎新增 weightBonus 条件加权（rep≥45 时 weight 3→6）", "ui_note": "mood 属性条闪动", "options": [
+      { "text": "opt.md_empty_award.a", "effects": [
+        { "type": "attr", "target": "mood", "value": -4 },
+        { "type": "log", "text": "log.md_empty_award.a" }
+      ]}
+    ]}
+  ]
+}

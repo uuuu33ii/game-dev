@@ -1,0 +1,124 @@
+{
+  "zh-CN": {
+    "ev.rep_award_project.title": "项目获奖",
+    "ev.rep_award_project.text": "行业评奖名单公布，署名栏里终于有你的名字。",
+    "opt.rep_award_project.a": "去领这个奖",
+    "log.rep_award_project.a": "奖杯摆在工位，来问的人多了。",
+
+    "ev.rep_mentor_fame.title": "徒弟出师",
+    "ev.rep_mentor_fame.text": "当年带你的新人独当一面了，逢人就提起你的名字。",
+    "opt.rep_mentor_fame.a": "回一句：是他自己争气",
+    "log.rep_mentor_fame.a": "你带的人，成了别人的榜样。",
+
+    "ev.rep_industry_panel.title": "行业圆桌",
+    "ev.rep_industry_panel.text": "主办方来信邀请你上台，台下坐着几百个同行。",
+    "opt.rep_industry_panel.a": "接下圆桌席位",
+    "opt.rep_industry_panel.b": "婉言推辞",
+    "log.rep_industry_panel.a": "有人举手问：书里那个案例是你做的吗？",
+    "log.rep_industry_panel.b": "你把请柬折好收进了抽屉。",
+
+    "ev.rep_civil_honor.title": "系统记功",
+    "ev.rep_civil_honor.text": "红头文件下来了，你被记功一次，附带一点奖金。",
+    "opt.rep_civil_honor.a": "收好这份荣誉",
+    "log.rep_civil_honor.a": "一纸记功，比奖金更有分量。",
+
+    "ev.rep_freelance_folio.title": "作品集流传",
+    "ev.rep_freelance_folio.text": "你三年前做的那套作品被人整理转发，转载破了万。",
+    "opt.rep_freelance_folio.a": "回一句：谢谢还记得",
+    "log.rep_freelance_folio.a": "约稿信一封接一封堆进邮箱。",
+
+    "ev.rep_volunteer_press.title": "社区小报道",
+    "ev.rep_volunteer_press.text": "本地公众号写了篇小特稿，配图里有你弯腰搬物资的背影。",
+    "opt.rep_volunteer_press.a": "转发到朋友圈",
+    "log.rep_volunteer_press.a": "评论区有人说：脸熟的那个热心人。",
+
+    "ev.rep_gaokao_story.title": "榜单上的名字",
+    "ev.rep_gaokao_story.text": "成绩单贴出来那天，你成了亲戚口中的\"别人家孩子\"。",
+    "opt.rep_gaokao_story.a": "给爸妈看看成绩单",
+    "log.rep_gaokao_story.a": "那个夏天，你的名字被念了很多遍。",
+
+    "ev.rep_old_book_legend.title": "手抄本续章",
+    "ev.rep_old_book_legend.text": "你把续写完的章节放回旧书摊，压在那本没有作者名的手抄本下面。",
+    "opt.rep_old_book_legend.a": "不留名，放下就走",
+    "opt.rep_old_book_legend.b": "署上自己的名字",
+    "log.rep_old_book_legend.a": "赠有缘人。这一次，你是执笔人。",
+    "log.rep_old_book_legend.b": "多年后有人说：那章写得真好。",
+
+    "ev.eco_salary_year.title": "年度到账",
+    "ev.eco_salary_year.text": "年终的到账短信响了，数字比去年长了一位。",
+    "opt.eco_salary_year.a": "查看到账明细",
+    "log.eco_salary_year.a": "一年的日子，折成了短信里的一行数字。",
+
+    "ev.eco_rent_burden.title": "房租水电",
+    "ev.eco_rent_burden.text": "缴完这个月的房租水电，账户像被洗过一遍。",
+    "opt.eco_rent_burden.a": "按时缴清",
+    "log.eco_rent_burden.a": "成年人的安全感，是按月续费的。",
+
+    "ev.eco_family_cost.title": "人情往来",
+    "ev.eco_family_cost.text": "又到红包季，请柬和喜糖一起塞满了信箱。",
+    "opt.eco_family_cost.a": "如数随礼",
+    "opt.eco_family_cost.b": "能免则免",
+    "log.eco_family_cost.a": "钱包在流血，人情在续期。",
+    "log.eco_family_cost.b": "你删掉了一条份子钱提醒。",
+
+    "ev.eco_medical_bill.title": "医药开销",
+    "ev.eco_medical_bill.text": "缴费单比病历本还厚，你在窗口前排了很久。",
+    "opt.eco_medical_bill.a": "刷卡缴费",
+    "log.eco_medical_bill.a": "健康是免费的，医疗不是。",
+
+    "ev.eco_side_hustle.title": "深夜副业",
+    "ev.eco_side_hustle.text": "你接了份深夜的私活，钱和黑眼圈一起到账。",
+    "opt.eco_side_hustle.a": "接下这单",
+    "opt.eco_side_hustle.b": "早点睡觉",
+    "log.eco_side_hustle.a": "凌晨两点，转账提示音格外清脆。",
+    "log.eco_side_hustle.b": "你关了电脑，睡了个整觉。",
+
+    "ev.eco_windfall_tax.title": "到账的代价",
+    "ev.eco_windfall_tax.text": "那笔意外之财刚焐热，三笔旧账就找上了门。",
+    "opt.eco_windfall_tax.a": "一一还清",
+    "log.eco_windfall_tax.a": "到账的钱，先还了三笔旧账。",
+
+    "ev.hp_night_shift_legacy.title": "夜班后遗症",
+    "ev.hp_night_shift_legacy.text": "不再加班很久了，可生物钟再没调回来过。",
+    "opt.hp_night_shift_legacy.a": "试着早点躺下",
+    "log.hp_night_shift_legacy.a": "凌晨三点，你数完了天花板的纹路。",
+
+    "ev.hp_old_injury.title": "旧伤复发",
+    "ev.hp_old_injury.text": "阴雨天，膝盖比天气预报还准。",
+    "opt.hp_old_injury.a": "去医院看看",
+    "opt.hp_old_injury.b": "贴张膏药忍着",
+    "log.hp_old_injury.a": "医生说：年轻时的账，身体都记着。",
+    "log.hp_old_injury.b": "膏药的味道，陪你到雨停。",
+
+    "ev.hp_streak_habit.title": "熬夜成瘾",
+    "ev.hp_streak_habit.text": "连续赶工的第几周你记不清了，凌晨三点，手机屏幕是唯一的光。",
+    "opt.hp_streak_habit.a": "再刷一会儿",
+    "opt.hp_streak_habit.b": "强制关机",
+    "log.hp_streak_habit.a": "黑眼圈成了新的工牌。",
+    "log.hp_streak_habit.b": "屏幕暗下去的那一刻，你松了口气。",
+
+    "ev.hp_checkup_warning.title": "复查通知",
+    "ev.hp_checkup_warning.text": "体检中心来电提醒复查，你把报告上那个词搜了又删。",
+    "opt.hp_checkup_warning.a": "预约复查",
+    "opt.hp_checkup_warning.b": "再等等看",
+    "log.hp_checkup_warning.a": "查完是虚惊，你请自己吃了顿好的。",
+    "log.hp_checkup_warning.b": "那个词，你在心里又搜了一遍。",
+
+    "ev.md_winter_echo.title": "寒冬余波",
+    "ev.md_winter_echo.text": "行业寒冬过去很久了，那年之后，年会上没人再提扩张。",
+    "opt.md_winter_echo.a": "默默听完",
+    "log.md_winter_echo.a": "散会时，走廊里安静得能听见空调声。",
+
+    "ev.md_friend_drift.title": "渐行渐远",
+    "ev.md_friend_drift.text": "你点开老友的聊天框，最后一条消息停在三个月前。",
+    "opt.md_friend_drift.a": "不发消息，退出来",
+    "opt.md_friend_drift.b": "发一句：最近好吗",
+    "log.md_friend_drift.a": "有些沉默，是两个人一起完成的。",
+    "log.md_friend_drift.b": "对话框顶端跳出了\"对方正在输入\"。",
+
+    "ev.md_empty_award.title": "得而复失",
+    "ev.md_empty_award.text": "奖杯擦得很亮，可没有一个人问起过程。",
+    "opt.md_empty_award.a": "把奖杯收进柜子",
+    "log.md_empty_award.a": "掌声散了以后，屋子比领奖前更静。"
+  }
+}

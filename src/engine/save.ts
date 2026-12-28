@@ -27,7 +27,10 @@ export function listSlots(max = 5): (GameState | null)[] {
 }
 
 function migrate(d: any): any {
-  if (!d.version) d.version = 1; // 未来按版本号补迁移逻辑
+  if (!d.version) d.version = 1;
+  // v2→v3：新增 unlockedAchievements，补空数组（TDD §5 表2）
+  if (d.version < 3 && d.unlockedAchievements === undefined) d.unlockedAchievements = [];
+  d.version = SAVE_VERSION;
   return d;
 }
 

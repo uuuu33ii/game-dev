@@ -3,10 +3,12 @@ import career from '../../data/packs/career.json'
 import school from '../../data/packs/school.json'
 import romance from '../../data/packs/romance.json'
 import random from '../../data/packs/random.json'
+import m3Iteration from '../../data/packs/m3_iteration.json'
+import m4Narrative from '../../data/packs/m4_narrative.json'
 import type { GameEvent, EndingDef } from '../data/types'
 import endingsJson from '../../../src/data/endings.json'
 
-const packs = [career, school, romance, random] as { events: GameEvent[] }[]
+const packs = [career, school, romance, random, m3Iteration, m4Narrative] as { events: GameEvent[] }[]
 
 export const ALL_EVENTS: GameEvent[] = packs.flatMap((p) => p.events)
 

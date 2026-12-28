@@ -1,0 +1,232 @@
+{
+  "pack": "romance",
+  "version": 1,
+  "events": [
+    {
+      "id": "romance_desk_note",
+      "pack": "romance",
+      "stage": ["teen"],
+      "title": "ev.romance_desk_note.title",
+      "text": "ev.romance_desk_note.text",
+      "conditions": { "age": { "gte": 15, "lte": 17 }, "attr": { "charm": { "gte": 50 } } },
+      "priority": 5,
+      "options": [
+        { "text": "opt.romance_desk_note.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 10 },
+          { "type": "flag", "target": "first_love" },
+          { "type": "log", "text": "log.romance_desk_note.a" }
+        ]},
+        { "text": "opt.romance_desk_note.b", "effects": [
+          { "type": "flag", "target": "unanswered_note" },
+          { "type": "log", "text": "log.romance_desk_note.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "romance_blind_date",
+      "pack": "romance",
+      "stage": ["youth"],
+      "title": "ev.romance_blind_date.title",
+      "text": "ev.romance_blind_date.text",
+      "conditions": { "age": { "gte": 24, "lte": 30 }, "not": { "flag": { "any": ["married", "dating"] } } },
+      "options": [
+        { "text": "opt.romance_blind_date.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "log", "text": "log.romance_blind_date.a" }
+        ]},
+        { "text": "opt.romance_blind_date.b", "effects": [
+          { "type": "log", "text": "log.romance_blind_date.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "romance_subway",
+      "pack": "romance",
+      "stage": ["youth"],
+      "title": "ev.romance_subway.title",
+      "text": "ev.romance_subway.text",
+      "conditions": { "not": { "flag": { "any": ["married", "dating"] } } },
+      "weight": 8,
+      "options": [
+        { "text": "opt.romance_subway.a", "conditions": { "attr": { "charm": { "gte": 60 } } }, "effects": [
+          { "type": "attr", "target": "mood", "value": 8 },
+          { "type": "flag", "target": "dating" },
+          { "type": "log", "text": "log.romance_subway.a" }
+        ]},
+        { "text": "opt.romance_subway.a_fail", "conditions": { "attr": { "charm": { "lt": 60 } } }, "effects": [
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "log", "text": "log.romance_subway.a_fail" }
+        ]},
+        { "text": "opt.romance_subway.b", "effects": [
+          { "type": "log", "text": "log.romance_subway.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "romance_reunion",
+      "pack": "romance",
+      "stage": ["adult"],
+      "title": "ev.romance_reunion.title",
+      "text": "ev.romance_reunion.text",
+      "conditions": { "flag": { "has": ["unanswered_note"] } },
+      "priority": 6,
+      "options": [
+        { "text": "opt.romance_reunion.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 15 },
+          { "type": "flag", "target": "reunion_line" },
+          { "type": "log", "text": "log.romance_reunion.a" }
+        ]},
+        { "text": "opt.romance_reunion.b", "effects": [
+          { "type": "log", "text": "log.romance_reunion.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "romance_anniversary",
+      "pack": "romance",
+      "stage": ["adult"],
+      "title": "ev.romance_anniversary.title",
+      "text": "ev.romance_anniversary.title2",
+      "conditions": { "age": { "gte": 40 }, "flag": { "has": ["married"] } },
+      "options": [
+        { "text": "opt.romance_anniversary.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 15 },
+          { "type": "flag", "target": "couple_new_hobby" },
+          { "type": "log", "text": "log.romance_anniversary.a" }
+        ]},
+        { "text": "opt.romance_anniversary.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -10 },
+          { "type": "log", "text": "log.romance_anniversary.b" }
+        ], "audio": "evt_result_neg"}
+      ]
+    },
+    {
+      "id": "romance_postcard",
+      "pack": "romance",
+      "stage": ["youth"],
+      "title": "ev.romance_postcard.title",
+      "text": "ev.romance_postcard.text",
+      "conditions": { "age": { "gte": 20, "lte": 23 }, "not": { "flag": { "any": ["married", "dating"] } } },
+      "weight": 7,
+      "options": [
+        { "text": "opt.romance_postcard.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 8 },
+          { "type": "attr", "target": "fate", "value": 1 },
+          { "type": "flag", "target": "penpal" },
+          { "type": "log", "text": "log.romance_postcard.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.romance_postcard.b", "effects": [
+          { "type": "log", "text": "log.romance_postcard.b" }
+        ], "emotion": "neutral", "audio": "evt_result_neu"}
+      ]
+    },
+    {
+      "id": "romance_anniv_trip",
+      "pack": "romance",
+      "stage": ["adult"],
+      "title": "ev.romance_anniv_trip.title",
+      "text": "ev.romance_anniv_trip.text",
+      "conditions": { "age": { "gte": 30, "lte": 55 }, "flag": { "has": ["married"] } },
+      "weight": 6,
+      "once": false,
+      "options": [
+        { "text": "opt.romance_anniv_trip.a", "effects": [
+          { "type": "money", "value": -2000 },
+          { "type": "attr", "target": "mood", "value": 12 },
+          { "type": "log", "text": "log.romance_anniv_trip.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.romance_anniv_trip.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -3 },
+          { "type": "log", "text": "log.romance_anniv_trip.b" }
+        ], "emotion": "sad", "audio": "evt_result_neg"}
+      ]
+    },
+    {
+      "id": "romance_family_quarrel",
+      "pack": "romance",
+      "stage": ["adult"],
+      "title": "ev.romance_family_quarrel.title",
+      "text": "ev.romance_family_quarrel.text",
+      "conditions": { "age": { "gte": 35, "lte": 50 }, "flag": { "has": ["married"] } },
+      "priority": 6,
+      "once": true,
+      "options": [
+        { "text": "opt.romance_family_quarrel.a", "effects": [
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "attr", "target": "reputation", "value": 3 },
+          { "type": "flag", "target": "honest_talk" },
+          { "type": "log", "text": "log.romance_family_quarrel.a" }
+        ], "emotion": "sad", "audio": "evt_judge_pass"},
+        { "text": "opt.romance_family_quarrel.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "flag", "target": "cold_war" },
+          { "type": "log", "text": "log.romance_family_quarrel.b" }
+        ], "emotion": "worried", "audio": "evt_judge_fail"}
+      ]
+    },
+    {
+      "id": "romance_child_talk",
+      "pack": "romance",
+      "stage": ["adult"],
+      "title": "ev.romance_child_talk.title",
+      "text": "ev.romance_child_talk.text",
+      "conditions": { "age": { "gte": 35, "lte": 45 }, "flag": { "any": ["has_child", "close_to_child"] } },
+      "weight": 7,
+      "options": [
+        { "text": "opt.romance_child_talk.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 10 },
+          { "type": "flag", "target": "close_to_child" },
+          { "type": "log", "text": "log.romance_child_talk.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.romance_child_talk.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "attr", "target": "money", "value": -500 },
+          { "type": "log", "text": "log.romance_child_talk.b" }
+        ], "emotion": "hesitate", "audio": "evt_result_neg"}
+      ]
+    },
+    {
+      "id": "romance_golden_years",
+      "pack": "romance",
+      "stage": ["senior"],
+      "title": "ev.romance_golden_years.title",
+      "text": "ev.romance_golden_years.text",
+      "conditions": { "age": { "gte": 65 }, "flag": { "has": ["married"] } },
+      "weight": 8,
+      "options": [
+        { "text": "opt.romance_golden_years.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 12 },
+          { "type": "attr", "target": "health", "value": 3 },
+          { "type": "attr", "target": "fate", "value": 1 },
+          { "type": "log", "text": "log.romance_golden_years.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.romance_golden_years.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 4 },
+          { "type": "log", "text": "log.romance_golden_years.b" }
+        ], "emotion": "neutral", "audio": "evt_result_neu"}
+      ]
+    },
+    {
+      "id": "romance_old_letter",
+      "pack": "romance",
+      "stage": ["senior"],
+      "title": "ev.romance_old_letter.title",
+      "text": "ev.romance_old_letter.text",
+      "conditions": { "age": { "gte": 70 }, "flag": { "has": ["unanswered_note"] }, "not": { "flag": { "has": ["reunion_line"] } } },
+      "priority": 7,
+      "once": true,
+      "options": [
+        { "text": "opt.romance_old_letter.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 15 },
+          { "type": "attr", "target": "fate", "value": 3 },
+          { "type": "flag", "target": "reunion_line" },
+          { "type": "log", "text": "log.romance_old_letter.a" }
+        ], "emotion": "sad", "audio": "evt_special_reunion"},
+        { "text": "opt.romance_old_letter.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "log", "text": "log.romance_old_letter.b" }
+        ], "emotion": "sad", "audio": "evt_result_neg"}
+      ]
+    }
+  ]
+}

@@ -49,6 +49,13 @@ function evalCondition(c, s) {
     if (c.flag.has?.some((f) => !s.flags[f])) return false;
     if (c.flag.not?.some((f) => s.flags[f])) return false;
   }
+<<<<<<< HEAD
+=======
+  if (c.year_window) {
+    const lastAge = s.eventYears?.[c.year_window.exclude_same_year_as];
+    if (lastAge === s.age) return false;
+  }
+>>>>>>> 87466c2 (sync: 全量工作区归档推送（美术/前端/文档更新）)
   return true;
 }
 
@@ -99,10 +106,18 @@ function pickEvents(all, s, count = 1) {
   const used = /* @__PURE__ */ new Set();
   while (picked.length < Math.min(count, pool.length)) {
     const avail = pool.filter((e) => !used.has(e.id));
+<<<<<<< HEAD
     const total = avail.reduce((t, e) => t + (e.weight ?? 10), 0);
     let r = Math.random() * total;
     for (const e of avail) {
       r -= e.weight ?? 10;
+=======
+    const wOf = (e) => (e.weight ?? 10) + (e.weightBonus && evalCondition(e.weightBonus.conditions, s) ? e.weightBonus.value : 0);
+    const total = avail.reduce((t, e) => t + wOf(e), 0);
+    let r = Math.random() * total;
+    for (const e of avail) {
+      r -= wOf(e);
+>>>>>>> 87466c2 (sync: 全量工作区归档推送（美术/前端/文档更新）)
       if (r <= 0) {
         used.add(e.id);
         picked.push(e);
@@ -116,6 +131,10 @@ function applyChoice(s, event, option, logText) {
   const next = structuredClone(s);
   applyEffects(next, option.effects);
   next.triggeredEvents[event.id] = (next.triggeredEvents[event.id] ?? 0) + 1;
+<<<<<<< HEAD
+=======
+  (next.eventYears ??= {})[event.id] = next.age;
+>>>>>>> 87466c2 (sync: 全量工作区归档推送（美术/前端/文档更新）)
   next.history.push({ age: next.age, eventId: event.id, optionId: option.text, summary: logText });
   return next;
 }
@@ -143,6 +162,19 @@ function checkEnding(state, endings) {
   }
   return null;
 }
+<<<<<<< HEAD
+=======
+function checkEndingOnDeath(state, endings) {
+  if (!isNaturalDeath(state)) {
+    if (import.meta.env?.DEV) {
+      throw new Error("[engine] checkEnding \u4EC5\u5141\u8BB8\u5728 isNaturalDeath \u540E\u8C03\u7528\uFF0C\u8BF7\u6539\u7528 checkEndingOnDeath \u5E76\u786E\u8BA4\u6B7B\u4EA1\u65F6\u673A");
+    }
+    console.warn("[engine] checkEnding called before natural death; ignored");
+    return null;
+  }
+  return checkEnding(state, endings);
+}
+>>>>>>> 87466c2 (sync: 全量工作区归档推送（美术/前端/文档更新）)
 var DEFAULT_MAX_AGE = 80;
 function isNaturalDeath(s, maxAge = DEFAULT_MAX_AGE) {
   return s.age >= maxAge || (s.attributes.health ?? 0) <= 0;
@@ -183,6 +215,10 @@ export {
   applyChoice,
   applyEffects,
   checkEnding,
+<<<<<<< HEAD
+=======
+  checkEndingOnDeath,
+>>>>>>> 87466c2 (sync: 全量工作区归档推送（美术/前端/文档更新）)
   deleteSlot,
   evalCondition,
   isNaturalDeath,

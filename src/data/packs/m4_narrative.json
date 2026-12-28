@@ -1,0 +1,261 @@
+{
+  "pack": "m4_narrative",
+  "version": 1,
+  "note": "M4 叙事文案池 v0.1（莎士比亚-叙事策划）。全部事件带 illustration 四分类字段（opportunity/crisis/turning/daily），供美术按表3批量产图；ach_ 触发 flag 供成就系统判定，与叙事 flag 隔离。",
+  "events": [
+    {
+      "id": "m4_illum_prize_win",
+      "pack": "m4_narrative",
+      "stage": ["teen", "youth"],
+      "title": "ev.m4_illum_prize_win.title",
+      "text": "ev.m4_illum_prize_win.text",
+      "weight": 4,
+      "emotion": "joy",
+      "illustration": "opportunity",
+      "options": [
+        { "text": "opt.m4_illum_prize_win.a", "effects": [
+          { "type": "attr", "target": "intellect", "value": 6 },
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "flag", "target": "ach_contest_win" },
+          { "type": "log", "text": "log.m4_illum_prize_win.a" }
+        ]},
+        { "text": "opt.m4_illum_prize_win.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 1 },
+          { "type": "log", "text": "log.m4_illum_prize_win.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_old_letter",
+      "pack": "m4_narrative",
+      "stage": ["adult", "senior"],
+      "title": "ev.m4_illum_old_letter.title",
+      "text": "ev.m4_illum_old_letter.text",
+      "weight": 4,
+      "emotion": "warm_joy",
+      "illustration": "opportunity",
+      "options": [
+        { "text": "opt.m4_illum_old_letter.a", "effects": [
+          { "type": "attr", "target": "reputation", "value": 5 },
+          { "type": "flag", "target": "ach_kindred_found" },
+          { "type": "log", "text": "log.m4_illum_old_letter.a" }
+        ]},
+        { "text": "opt.m4_illum_old_letter.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -2 },
+          { "type": "log", "text": "log.m4_illum_old_letter.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_famous_offer",
+      "pack": "m4_narrative",
+      "stage": ["youth", "adult"],
+      "title": "ev.m4_illum_famous_offer.title",
+      "text": "ev.m4_illum_famous_offer.text",
+      "weight": 3,
+      "emotion": "hesitate",
+      "illustration": "opportunity",
+      "options": [
+        { "text": "opt.m4_illum_famous_offer.a", "effects": [
+          { "type": "attr", "target": "money", "value": 12 },
+          { "type": "attr", "target": "mood", "value": -2 },
+          { "type": "flag", "target": "ach_big_leap" },
+          { "type": "log", "text": "log.m4_illum_famous_offer.a" }
+        ]},
+        { "text": "opt.m4_illum_famous_offer.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 2 },
+          { "type": "log", "text": "log.m4_illum_famous_offer.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_sudden_illness",
+      "pack": "m4_narrative",
+      "stage": ["adult", "senior"],
+      "title": "ev.m4_illum_sudden_illness.title",
+      "text": "ev.m4_illum_sudden_illness.text",
+      "weight": 4,
+      "emotion": "worried",
+      "illustration": "crisis",
+      "options": [
+        { "text": "opt.m4_illum_sudden_illness.a", "effects": [
+          { "type": "attr", "target": "money", "value": -15 },
+          { "type": "attr", "target": "health", "value": 5 },
+          { "type": "flag", "target": "ach_survivor_ill" },
+          { "type": "log", "text": "log.m4_illum_sudden_illness.a" }
+        ]},
+        { "text": "opt.m4_illum_sudden_illness.b", "effects": [
+          { "type": "attr", "target": "health", "value": -8 },
+          { "type": "attr", "target": "mood", "value": -3 },
+          { "type": "log", "text": "log.m4_illum_sudden_illness.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_debt_trap",
+      "pack": "m4_narrative",
+      "stage": ["youth", "adult"],
+      "title": "ev.m4_illum_debt_trap.title",
+      "text": "ev.m4_illum_debt_trap.text",
+      "weight": 3,
+      "emotion": "sad",
+      "illustration": "crisis",
+      "options": [
+        { "text": "opt.m4_illum_debt_trap.a", "effects": [
+          { "type": "attr", "target": "money", "value": -20 },
+          { "type": "flag", "target": "debt_cleared" },
+          { "type": "log", "text": "log.m4_illum_debt_trap.a" }
+        ]},
+        { "text": "opt.m4_illum_debt_trap.b", "effects": [
+          { "type": "attr", "target": "money", "value": -6 },
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "flag", "target": "debt_shadow" },
+          { "type": "log", "text": "log.m4_illum_debt_trap.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_love_quake",
+      "pack": "m4_narrative",
+      "stage": ["youth", "adult"],
+      "title": "ev.m4_illum_love_quake.title",
+      "text": "ev.m4_illum_love_quake.text",
+      "weight": 3,
+      "emotion": "sad",
+      "illustration": "crisis",
+      "options": [
+        { "text": "opt.m4_illum_love_quake.a", "effects": [
+          { "type": "attr", "target": "mood", "value": -6 },
+          { "type": "attr", "target": "charm", "value": 3 },
+          { "type": "log", "text": "log.m4_illum_love_quake.a" }
+        ]},
+        { "text": "opt.m4_illum_love_quake.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -2 },
+          { "type": "flag", "target": "heart_closed" },
+          { "type": "log", "text": "log.m4_illum_love_quake.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_crossroad",
+      "pack": "m4_narrative",
+      "stage": ["teen", "youth"],
+      "title": "ev.m4_illum_crossroad.title",
+      "text": "ev.m4_illum_crossroad.text",
+      "weight": 5,
+      "emotion": "hesitate",
+      "illustration": "turning",
+      "options": [
+        { "text": "opt.m4_illum_crossroad.a", "effects": [
+          { "type": "attr", "target": "intellect", "value": 8 },
+          { "type": "attr", "target": "mood", "value": -2 },
+          { "type": "flag", "target": "path_scholar" },
+          { "type": "log", "text": "log.m4_illum_crossroad.a" }
+        ]},
+        { "text": "opt.m4_illum_crossroad.b", "effects": [
+          { "type": "attr", "target": "money", "value": 8 },
+          { "type": "flag", "target": "path_artisan" },
+          { "type": "log", "text": "log.m4_illum_crossroad.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_farewell",
+      "pack": "m4_narrative",
+      "stage": ["senior"],
+      "title": "ev.m4_illum_farewell.title",
+      "text": "ev.m4_illum_farewell.text",
+      "weight": 4,
+      "emotion": "sad",
+      "illustration": "turning",
+      "options": [
+        { "text": "opt.m4_illum_farewell.a", "effects": [
+          { "type": "attr", "target": "reputation", "value": 6 },
+          { "type": "flag", "target": "public_legacy" },
+          { "type": "flag", "target": "ach_torch_passed" },
+          { "type": "log", "text": "log.m4_illum_farewell.a" }
+        ]},
+        { "text": "opt.m4_illum_farewell.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 4 },
+          { "type": "log", "text": "log.m4_illum_farewell.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_bold_bet",
+      "pack": "m4_narrative",
+      "stage": ["youth", "adult"],
+      "title": "ev.m4_illum_bold_bet.title",
+      "text": "ev.m4_illum_bold_bet.text",
+      "weight": 3,
+      "emotion": "worried",
+      "illustration": "turning",
+      "options": [
+        { "text": "opt.m4_illum_bold_bet.a", "effects": [
+          { "type": "attr", "target": "money", "value": 18 },
+          { "type": "attr", "target": "reputation", "value": 5 },
+          { "type": "flag", "target": "ach_gambler_win" },
+          { "type": "log", "text": "log.m4_illum_bold_bet.a" }
+        ]},
+        { "text": "opt.m4_illum_bold_bet.b", "effects": [
+          { "type": "attr", "target": "money", "value": -12 },
+          { "type": "attr", "target": "mood", "value": -4 },
+          { "type": "log", "text": "log.m4_illum_bold_bet.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_first_snow",
+      "pack": "m4_narrative",
+      "stage": ["childhood", "teen", "youth", "adult", "senior"],
+      "title": "ev.m4_illum_first_snow.title",
+      "text": "ev.m4_illum_first_snow.text",
+      "weight": 3,
+      "emotion": "joy",
+      "illustration": "daily",
+      "options": [
+        { "text": "opt.m4_illum_first_snow.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 4 },
+          { "type": "log", "text": "log.m4_illum_first_snow.a" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_street_cat",
+      "pack": "m4_narrative",
+      "stage": ["childhood", "teen", "youth", "adult", "senior"],
+      "title": "ev.m4_illum_street_cat.title",
+      "text": "ev.m4_illum_street_cat.text",
+      "weight": 3,
+      "emotion": "warm_joy",
+      "illustration": "daily",
+      "options": [
+        { "text": "opt.m4_illum_street_cat.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "flag", "target": "cat_friend" },
+          { "type": "log", "text": "log.m4_illum_street_cat.a" }
+        ]},
+        { "text": "opt.m4_illum_street_cat.b", "effects": [
+          { "type": "log", "text": "log.m4_illum_street_cat.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "m4_illum_Sunday_tea",
+      "pack": "m4_narrative",
+      "stage": ["adult", "senior"],
+      "title": "ev.m4_illum_Sunday_tea.title",
+      "text": "ev.m4_illum_Sunday_tea.text",
+      "weight": 3,
+      "emotion": "neutral",
+      "illustration": "daily",
+      "options": [
+        { "text": "opt.m4_illum_Sunday_tea.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 2 },
+          { "type": "attr", "target": "health", "value": 1 },
+          { "type": "log", "text": "log.m4_illum_Sunday_tea.a" }
+        ]}
+      ]
+    }
+  ]
+}

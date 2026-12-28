@@ -1,0 +1,640 @@
+{
+  "pack": "school",
+  "version": 1,
+  "events": [
+    {
+      "id": "school_first_day",
+      "pack": "school",
+      "stage": [
+        "childhood"
+      ],
+      "title": "ev.school_first_day.title",
+      "text": "ev.school_first_day.text",
+      "conditions": {
+        "age": {
+          "eq": 6
+        }
+      },
+      "priority": 8,
+      "options": [
+        {
+          "text": "opt.school_first_day.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 5
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "log",
+              "text": "log.school_first_day.a"
+            }
+          ]
+        },
+        {
+          "text": "opt.school_first_day.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -5
+            },
+            {
+              "type": "attr",
+              "target": "health",
+              "value": 1
+            },
+            {
+              "type": "log",
+              "text": "log.school_first_day.b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school_exam_split",
+      "pack": "school",
+      "stage": [
+        "teen"
+      ],
+      "title": "ev.school_exam_split.title",
+      "text": "ev.school_exam_split.text",
+      "conditions": {
+        "age": {
+          "gte": 15,
+          "lte": 16
+        }
+      },
+      "priority": 8,
+      "options": [
+        {
+          "text": "opt.school_exam_split.a",
+          "conditions": {
+            "attr": {
+              "intellect": {
+                "gte": 65
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 15
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -5
+            },
+            {
+              "type": "flag",
+              "target": "top_highschool"
+            },
+            {
+              "type": "log",
+              "text": "log.school_exam_split.a"
+            }
+          ]
+        },
+        {
+          "text": "opt.school_exam_split.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 8
+            },
+            {
+              "type": "flag",
+              "target": "normal_highschool"
+            },
+            {
+              "type": "log",
+              "text": "log.school_exam_split.b"
+            }
+          ]
+        },
+        {
+          "text": "opt.school_exam_split.c",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "health",
+              "value": 10
+            },
+            {
+              "type": "attr",
+              "target": "money",
+              "value": 500
+            },
+            {
+              "type": "flag",
+              "target": "vocational_school"
+            },
+            {
+              "type": "log",
+              "text": "log.school_exam_split.c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school_choice_weekend",
+      "pack": "school",
+      "stage": [
+        "teen"
+      ],
+      "title": "ev.school_choice_weekend.title",
+      "text": "ev.school_choice_weekend.text",
+      "conditions": {
+        "age": {
+          "gte": 16,
+          "lte": 18
+        },
+        "attr": {
+          "intellect": {
+            "gte": 70
+          }
+        }
+      },
+      "options": [
+        {
+          "text": "opt.school_choice_weekend.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 15
+            },
+            {
+              "type": "attr",
+              "target": "health",
+              "value": -5
+            },
+            {
+              "type": "flag",
+              "target": "olympiad"
+            },
+            {
+              "type": "log",
+              "text": "log.school_choice_weekend.a"
+            }
+          ]
+        },
+        {
+          "text": "opt.school_choice_weekend.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "health",
+              "value": 15
+            },
+            {
+              "type": "attr",
+              "target": "charm",
+              "value": 5
+            },
+            {
+              "type": "flag",
+              "target": "basketball_team"
+            },
+            {
+              "type": "log",
+              "text": "log.school_choice_weekend.b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school_gaokao",
+      "pack": "school",
+      "stage": [
+        "youth"
+      ],
+      "title": "ev.school_gaokao.title",
+      "text": "ev.school_gaokao.text",
+      "conditions": {
+        "age": {
+          "gte": 18,
+          "lte": 19
+        },
+        "flag": {
+          "any": [
+            "top_highschool",
+            "normal_highschool"
+          ]
+        }
+      },
+      "priority": 9,
+      "options": [
+        {
+          "text": "opt.confirm",
+          "effects": [
+            {
+              "type": "flag",
+              "target": "gaokao_done"
+            },
+            {
+              "type": "log",
+              "text": "log.school_gaokao"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school_parent_meeting",
+      "pack": "school",
+      "stage": [
+        "adult"
+      ],
+      "title": "ev.school_parent_meeting.title",
+      "text": "ev.school_parent_meeting.text",
+      "conditions": {
+        "age": {
+          "gte": 38,
+          "lte": 45
+        },
+        "flag": {
+          "has": [
+            "has_child"
+          ]
+        }
+      },
+      "options": [
+        {
+          "text": "opt.school_parent_meeting.a",
+          "effects": [
+            {
+              "type": "money",
+              "value": -1000
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 10
+            },
+            {
+              "type": "flag",
+              "target": "close_to_child"
+            },
+            {
+              "type": "log",
+              "text": "log.school_parent_meeting.a"
+            }
+          ]
+        },
+        {
+          "text": "opt.school_parent_meeting.b",
+          "effects": [
+            {
+              "type": "money",
+              "value": -2000
+            },
+            {
+              "type": "flag",
+              "target": "child_tutor"
+            },
+            {
+              "type": "log",
+              "text": "log.school_parent_meeting.b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school_sports_meet",
+      "pack": "school",
+      "stage": [
+        "childhood"
+      ],
+      "title": "ev.school_sports_meet.title",
+      "text": "ev.school_sports_meet.text",
+      "conditions": {
+        "age": {
+          "gte": 8,
+          "lte": 10
+        }
+      },
+      "weight": 8,
+      "once": false,
+      "options": [
+        {
+          "text": "opt.school_sports_meet.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "health",
+              "value": 8
+            },
+            {
+              "type": "attr",
+              "target": "charm",
+              "value": 3
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "log",
+              "text": "log.school_sports_meet.a"
+            }
+          ],
+          "audio": "evt_result_pos",
+          "emotion": "joy"
+        },
+        {
+          "text": "opt.school_sports_meet.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 4
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -3
+            },
+            {
+              "type": "log",
+              "text": "log.school_sports_meet.b"
+            }
+          ],
+          "audio": "evt_result_neg",
+          "emotion": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "school_painting_wall",
+      "pack": "school",
+      "stage": [
+        "childhood"
+      ],
+      "title": "ev.school_painting_wall.title",
+      "text": "ev.school_painting_wall.text",
+      "conditions": {
+        "age": {
+          "eq": 9
+        }
+      },
+      "priority": 6,
+      "options": [
+        {
+          "text": "opt.school_painting_wall.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "charm",
+              "value": 8
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "flag",
+              "target": "art_talent"
+            },
+            {
+              "type": "log",
+              "text": "log.school_painting_wall.a"
+            }
+          ],
+          "audio": "evt_special_talent",
+          "emotion": "joy"
+        },
+        {
+          "text": "opt.school_painting_wall.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -5
+            },
+            {
+              "type": "log",
+              "text": "log.school_painting_wall.b"
+            }
+          ],
+          "audio": "evt_result_neg",
+          "emotion": "sad"
+        }
+      ]
+    },
+    {
+      "id": "school_library_habit",
+      "pack": "school",
+      "stage": [
+        "teen"
+      ],
+      "title": "ev.school_library_habit.title",
+      "text": "ev.school_library_habit.text",
+      "conditions": {
+        "age": {
+          "gte": 13,
+          "lte": 17
+        }
+      },
+      "weight": 9,
+      "once": false,
+      "options": [
+        {
+          "text": "opt.school_library_habit.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 6
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -2
+            },
+            {
+              "type": "log",
+              "text": "log.school_library_habit.a"
+            }
+          ],
+          "audio": "evt_result_pos",
+          "emotion": "neutral"
+        },
+        {
+          "text": "opt.school_library_habit.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "health",
+              "value": 4
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 3
+            },
+            {
+              "type": "log",
+              "text": "log.school_library_habit.b"
+            }
+          ],
+          "audio": "evt_result_pos",
+          "emotion": "joy"
+        }
+      ]
+    },
+    {
+      "id": "school_class_president",
+      "pack": "school",
+      "stage": [
+        "teen"
+      ],
+      "title": "ev.school_class_president.title",
+      "text": "ev.school_class_president.text",
+      "conditions": {
+        "age": {
+          "gte": 13,
+          "lte": 14
+        },
+        "attr": {
+          "charm": {
+            "gte": 45
+          }
+        }
+      },
+      "once": true,
+      "options": [
+        {
+          "text": "opt.school_class_president.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "charm",
+              "value": 10
+            },
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": 5
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -5
+            },
+            {
+              "type": "flag",
+              "target": "class_leader"
+            },
+            {
+              "type": "log",
+              "text": "log.school_class_president.a"
+            }
+          ],
+          "audio": "evt_judge_minor",
+          "emotion": "worried"
+        },
+        {
+          "text": "opt.school_class_president.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 3
+            },
+            {
+              "type": "log",
+              "text": "log.school_class_president.b"
+            }
+          ],
+          "audio": "evt_result_pos",
+          "emotion": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "school_graduation_speech",
+      "pack": "school",
+      "stage": [
+        "youth"
+      ],
+      "title": "ev.school_graduation_speech.title",
+      "text": "ev.school_graduation_speech.text",
+      "conditions": {
+        "age": {
+          "gte": 18,
+          "lte": 19
+        },
+        "flag": {
+          "has": [
+            "gaokao_done"
+          ]
+        }
+      },
+      "priority": 7,
+      "options": [
+        {
+          "text": "opt.school_graduation_speech.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "charm",
+              "value": 6
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 8
+            },
+            {
+              "type": "attr",
+              "target": "fate",
+              "value": 2
+            },
+            {
+              "type": "log",
+              "text": "log.school_graduation_speech.a"
+            }
+          ],
+          "audio": "evt_special_milestone",
+          "emotion": "joy"
+        },
+        {
+          "text": "opt.school_graduation_speech.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 3
+            },
+            {
+              "type": "log",
+              "text": "log.school_graduation_speech.b"
+            }
+          ],
+          "audio": "evt_result_pos",
+          "emotion": "neutral"
+        }
+      ]
+    }
+  ]
+}

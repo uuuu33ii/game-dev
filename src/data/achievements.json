@@ -1,0 +1,159 @@
+{
+  "pack": "m4_narrative",
+  "version": 1,
+  "note": "M4 成就定义 v0.1（莎士比亚-叙事策划）。条件沿用 endings.json ConditionExpr 口径；id 与触发 flag 均为 ach_ 前缀；hidden 成就不在列表中预展示，解锁时才可见。优先级仅用于同年多成就合并 toast 的展示排序。",
+  "achievements": [
+    {
+      "id": "ach_legend_mind",
+      "priority": 1,
+      "hidden": false,
+      "conditions": {
+        "attr": {
+          "intellect": {
+            "gte": 48
+          }
+        }
+      },
+      "name": "ach.legend_mind.name",
+      "desc": "ach.legend_mind.desc"
+    },
+    {
+      "id": "ach_survivor_90",
+      "priority": 2,
+      "hidden": true,
+      "conditions": {
+        "age": {
+          "gte": 90
+        }
+      },
+      "name": "ach.survivor_90.name",
+      "desc": "ach.survivor_90.desc"
+    },
+    {
+      "id": "ach_golden_youth",
+      "priority": 3,
+      "hidden": false,
+      "conditions": {
+        "age": {
+          "lte": 30
+        },
+        "attr": {
+          "money": {
+            "gte": 70
+          }
+        }
+      },
+      "name": "ach.golden_youth.name",
+      "desc": "ach.golden_youth.desc"
+    },
+    {
+      "id": "ach_public_legacy",
+      "priority": 4,
+      "hidden": false,
+      "conditions": {
+        "flag": {
+          "has": [
+            "public_legacy"
+          ]
+        }
+      },
+      "name": "ach.public_legacy.name",
+      "desc": "ach.public_legacy.desc"
+    },
+    {
+      "id": "ach_iron_body",
+      "priority": 5,
+      "hidden": false,
+      "conditions": {
+        "age": {
+          "gte": 70
+        },
+        "attr": {
+          "health": {
+            "gte": 60
+          }
+        }
+      },
+      "name": "ach.iron_body.name",
+      "desc": "ach.iron_body.desc"
+    },
+    {
+      "id": "ach_kind_heart",
+      "priority": 6,
+      "hidden": false,
+      "conditions": {
+        "attr": {
+          "reputation": {
+            "gte": 45
+          }
+        }
+      },
+      "name": "ach.kind_heart.name",
+      "desc": "ach.kind_heart.desc"
+    },
+    {
+      "id": "ach_debt_free",
+      "priority": 7,
+      "hidden": true,
+      "conditions": {
+        "flag": {
+          "has": [
+            "debt_cleared"
+          ]
+        },
+        "attr": {
+          "money": {
+            "gte": 40
+          }
+        }
+      },
+      "name": "ach.debt_free.name",
+      "desc": "ach.debt_free.desc"
+    },
+    {
+      "id": "ach_cat_person",
+      "priority": 8,
+      "hidden": false,
+      "conditions": {
+        "flag": {
+          "has": [
+            "cat_friend"
+          ]
+        }
+      },
+      "name": "ach.cat_person.name",
+      "desc": "ach.cat_person.desc"
+    },
+    {
+      "id": "ach_fate_thread",
+      "priority": 9,
+      "hidden": true,
+      "conditions": {
+        "attr": {
+          "fate": {
+            "gte": 12
+          }
+        }
+      },
+      "name": "ach.fate_thread.name",
+      "desc": "ach.fate_thread.desc"
+    },
+    {
+      "id": "ach_warm_heart",
+      "priority": 10,
+      "hidden": false,
+      "conditions": {
+        "age": {
+          "gte": 60
+        },
+        "attr": {
+          "mood": {
+            "gte": 50
+          }
+        }
+      },
+      "name": "ach.warm_heart.name",
+      "desc": "ach.warm_heart.desc"
+    }
+  ]
+}

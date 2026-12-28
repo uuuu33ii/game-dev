@@ -269,6 +269,10 @@
           { "type": "money", "value": 4000 },
           { "type": "attr", "target": "mood", "value": 10 },
           { "type": "attr", "target": "fate", "value": -3 },
+<<<<<<< HEAD
+=======
+          { "type": "flag", "target": "windfall_received" },
+>>>>>>> 87466c2 (sync: 全量工作区归档推送（美术/前端/文档更新）)
           { "type": "log", "text": "log.random_lucky_windfall" }
         ], "emotion": "joy", "audio": "evt_special_windfall"}
       ]

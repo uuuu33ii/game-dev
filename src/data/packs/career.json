@@ -494,6 +494,13 @@
               "value": -4
             },
             {
+<<<<<<< HEAD
+=======
+              "type": "flag",
+              "target": "overtime_streak"
+            },
+            {
+>>>>>>> 87466c2 (sync: 全量工作区归档推送（美术/前端/文档更新）)
               "type": "log",
               "text": "log.career_night_shift.a"
             }

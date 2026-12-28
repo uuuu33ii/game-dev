@@ -1,0 +1,11 @@
+{
+  "endings": [
+    { "id": "ending_legend", "priority": 1, "conditions": { "attr": { "intellect": { "gte": 48 } }, "flag": { "has": ["public_legacy"] } } },
+    { "id": "ending_fulfilled", "priority": 2, "conditions": { "attr": { "mood": { "gte": 55 }, "money": { "gte": 80 } } } },
+    { "id": "ending_hermit", "priority": 3, "conditions": { "attr": { "fate": { "gte": 12 } } } },
+    { "id": "ending_regret", "priority": 4, "conditions": { "attr": { "health": { "lte": 20 } } } },
+    { "id": "ending_downfall", "priority": 5, "conditions": { "attr": { "money": { "lte": 5 }, "mood": { "lte": 30 } } } },
+    { "id": "ending_ordinary", "priority": 99, "conditions": {} }
+  ],
+  "note": "v0.2 调参定值（莎翁，200 局冒烟 @ 2026-12-28）：legend intellect60/charm55→intellect48+public_legacy flag（charm 全事件零增长恒 50，原门槛永不可达；以遗产线 flag 收束叙事）；fulfilled money150→80（money p90=100，150 不可达），mood55 保留；hermit fate70→12（fate 中位衰减至 5，70 不可达，12 命中率约 3.5% 符合隐士稀有定位）；regret health25→20 缓解压倒性占比。200 局预演分布：regret 118 / ordinary 37 / downfall 20 / legend 11 / hermit 7 / fulfilled 7，0 错误。遗留项：health 衰减曲线过陡致 regret 仍约 59%，待事件侧回复项扩充后复调。"
+}
