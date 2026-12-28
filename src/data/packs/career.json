@@ -5,294 +5,841 @@
     {
       "id": "career_first_offer",
       "pack": "career",
-      "stage": ["youth"],
+      "stage": [
+        "youth"
+      ],
       "title": "ev.career_first_offer.title",
       "text": "ev.career_first_offer.text",
-      "conditions": { "age": { "gte": 22, "lte": 24 }, "attr": { "intellect": { "gte": 60 } } },
+      "conditions": {
+        "age": {
+          "gte": 22,
+          "lte": 24
+        },
+        "attr": {
+          "intellect": {
+            "gte": 60
+          }
+        }
+      },
       "priority": 8,
       "weight": 30,
       "options": [
-        { "text": "opt.career_first_offer.a", "effects": [
-          { "type": "money", "value": 1000 },
-          { "type": "attr", "target": "mood", "value": 5 },
-          { "type": "attr", "target": "reputation", "value": 5 },
-          { "type": "flag", "target": "job_stable" },
-          { "type": "log", "text": "log.career_first_offer.a" }
-        ]},
-        { "text": "opt.career_first_offer.b", "effects": [
-          { "type": "money", "value": -500 },
-          { "type": "flag", "target": "job_startup" },
-          { "type": "log", "text": "log.career_first_offer.b" }
-        ], "next": "career_startup_tide"},
-        { "text": "opt.career_first_offer.c", "effects": [
-          { "type": "flag", "target": "career_civil_exam" },
-          { "type": "log", "text": "log.career_first_offer.c" }
-        ], "next": "career_civil_result"}
+        {
+          "text": "opt.career_first_offer.a",
+          "effects": [
+            {
+              "type": "money",
+              "value": 1000
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": 5
+            },
+            {
+              "type": "flag",
+              "target": "job_stable"
+            },
+            {
+              "type": "log",
+              "text": "log.career_first_offer.a"
+            }
+          ]
+        },
+        {
+          "text": "opt.career_first_offer.b",
+          "effects": [
+            {
+              "type": "money",
+              "value": -500
+            },
+            {
+              "type": "flag",
+              "target": "job_startup"
+            },
+            {
+              "type": "log",
+              "text": "log.career_first_offer.b"
+            }
+          ],
+          "next": "career_startup_tide"
+        },
+        {
+          "text": "opt.career_first_offer.c",
+          "effects": [
+            {
+              "type": "flag",
+              "target": "career_civil_exam"
+            },
+            {
+              "type": "log",
+              "text": "log.career_first_offer.c"
+            }
+          ],
+          "next": "career_civil_result"
+        }
       ]
     },
     {
       "id": "career_startup_tide",
       "pack": "career",
-      "stage": ["youth"],
+      "stage": [
+        "youth"
+      ],
       "title": "ev.career_startup_tide.title",
       "text": "ev.career_startup_tide.text",
       "priority": 10,
       "options": [
-        { "text": "opt.career_startup_tide.a", "effects": [
-          { "type": "money", "value": 2000 },
-          { "type": "attr", "target": "health", "value": -10 },
-          { "type": "log", "text": "log.career_startup_tide.a" }
-        ]},
-        { "text": "opt.career_startup_tide.b", "effects": [
-          { "type": "attr", "target": "reputation", "value": -5 },
-          { "type": "money", "value": 1000 },
-          { "type": "flag", "target": "headhunter_flag" },
-          { "type": "log", "text": "log.career_startup_tide.b" }
-        ]}
+        {
+          "text": "opt.career_startup_tide.a",
+          "effects": [
+            {
+              "type": "money",
+              "value": 2000
+            },
+            {
+              "type": "attr",
+              "target": "health",
+              "value": -10
+            },
+            {
+              "type": "log",
+              "text": "log.career_startup_tide.a"
+            }
+          ]
+        },
+        {
+          "text": "opt.career_startup_tide.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": -5
+            },
+            {
+              "type": "money",
+              "value": 1000
+            },
+            {
+              "type": "flag",
+              "target": "headhunter_flag"
+            },
+            {
+              "type": "log",
+              "text": "log.career_startup_tide.b"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "career_civil_result",
       "pack": "career",
-      "stage": ["youth"],
+      "stage": [
+        "youth"
+      ],
       "title": "ev.career_civil_result.title",
       "text": "ev.career_civil_result.text",
       "priority": 10,
       "options": [
-        { "text": "opt.confirm", "effects": [
-          { "type": "money", "value": 1500 },
-          { "type": "attr", "target": "reputation", "value": 20 },
-          { "type": "attr", "target": "mood", "value": 10 },
-          { "type": "flag", "target": "job_civil_servant" },
-          { "type": "log", "text": "log.career_civil_result" }
-        ]}
+        {
+          "text": "opt.confirm",
+          "effects": [
+            {
+              "type": "money",
+              "value": 1500
+            },
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": 20
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 10
+            },
+            {
+              "type": "flag",
+              "target": "job_civil_servant"
+            },
+            {
+              "type": "log",
+              "text": "log.career_civil_result"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "career_midlife_corner",
       "pack": "career",
-      "stage": ["adult"],
+      "stage": [
+        "adult"
+      ],
       "title": "ev.career_midlife_corner.title",
       "text": "ev.career_midlife_corner.text",
       "conditions": {
-        "age": { "gte": 40, "lte": 45 },
-        "attr": { "reputation": { "lt": 60 } },
-        "flag": { "has": ["employed"] },
-        "not": { "flag": { "has": ["job_civil_servant"] } }
+        "age": {
+          "gte": 40,
+          "lte": 45
+        },
+        "attr": {
+          "reputation": {
+            "lt": 60
+          }
+        },
+        "flag": {
+          "has": [
+            "employed"
+          ]
+        },
+        "not": {
+          "flag": {
+            "has": [
+              "job_civil_servant"
+            ]
+          }
+        }
       },
       "priority": 6,
       "options": [
-        { "text": "opt.career_midlife_corner.a", "effects": [
-          { "type": "attr", "target": "mood", "value": -15 },
-          { "type": "log", "text": "log.career_midlife_corner.a" }
-        ]},
-        { "text": "opt.career_midlife_corner.b", "effects": [
-          { "type": "money", "value": -2000 },
-          { "type": "flag", "target": "startup_attempt" },
-          { "type": "log", "text": "log.career_midlife_corner.b" }
-        ]},
-        { "text": "opt.career_midlife_corner.c", "effects": [
-          { "type": "flag", "target": "freelancer" },
-          { "type": "log", "text": "log.career_midlife_corner.c" }
-        ], "next": "random_gray_deal"}
+        {
+          "text": "opt.career_midlife_corner.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -15
+            },
+            {
+              "type": "log",
+              "text": "log.career_midlife_corner.a"
+            }
+          ]
+        },
+        {
+          "text": "opt.career_midlife_corner.b",
+          "effects": [
+            {
+              "type": "money",
+              "value": -2000
+            },
+            {
+              "type": "flag",
+              "target": "startup_attempt"
+            },
+            {
+              "type": "log",
+              "text": "log.career_midlife_corner.b"
+            }
+          ]
+        },
+        {
+          "text": "opt.career_midlife_corner.c",
+          "effects": [
+            {
+              "type": "flag",
+              "target": "freelancer"
+            },
+            {
+              "type": "log",
+              "text": "log.career_midlife_corner.c"
+            }
+          ],
+          "next": "random_gray_deal"
+        }
       ]
     },
     {
       "id": "career_retirement",
       "pack": "career",
-      "stage": ["senior"],
+      "stage": [
+        "senior"
+      ],
       "title": "ev.career_retirement.title",
       "text": "ev.career_retirement.text",
-      "conditions": { "age": { "gte": 60, "lte": 65 } },
+      "conditions": {
+        "age": {
+          "gte": 60,
+          "lte": 65
+        }
+      },
       "priority": 9,
       "options": [
-        { "text": "opt.confirm", "effects": [
-          { "type": "attr", "target": "mood", "value": 5 },
-          { "type": "flag", "target": "retired" },
-          { "type": "log", "text": "log.career_retirement" }
-        ]}
+        {
+          "text": "opt.confirm",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "flag",
+              "target": "retired"
+            },
+            {
+              "type": "log",
+              "text": "log.career_retirement"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "career_first_project",
       "pack": "career",
-      "stage": ["youth"],
+      "stage": [
+        "youth"
+      ],
       "title": "ev.career_first_project.title",
       "text": "ev.career_first_project.text",
-      "conditions": { "age": { "gte": 23, "lte": 27 }, "flag": { "any": ["job_stable", "job_startup", "job_civil_servant"] } },
+      "conditions": {
+        "age": {
+          "gte": 23,
+          "lte": 27
+        },
+        "flag": {
+          "any": [
+            "job_stable",
+            "job_startup",
+            "job_civil_servant"
+          ]
+        }
+      },
       "priority": 7,
       "options": [
-        { "text": "opt.career_first_project.a", "effects": [
-          { "type": "attr", "target": "intellect", "value": 8 },
-          { "type": "attr", "target": "reputation", "value": 6 },
-          { "type": "attr", "target": "health", "value": -8 },
-          { "type": "log", "text": "log.career_first_project.a" }
-        ], "next": "career_promotion_review", "audio": "evt_chain_link"},
-        { "text": "opt.career_first_project.b", "effects": [
-          { "type": "attr", "target": "intellect", "value": 4 },
-          { "type": "attr", "target": "mood", "value": 5 },
-          { "type": "log", "text": "log.career_first_project.b" }
-        ], "audio": "evt_result_pos"}
+        {
+          "text": "opt.career_first_project.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 8
+            },
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": 6
+            },
+            {
+              "type": "attr",
+              "target": "health",
+              "value": -8
+            },
+            {
+              "type": "log",
+              "text": "log.career_first_project.a"
+            }
+          ],
+          "next": "career_promotion_review",
+          "audio": "evt_chain_link"
+        },
+        {
+          "text": "opt.career_first_project.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 4
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "log",
+              "text": "log.career_first_project.b"
+            }
+          ],
+          "audio": "evt_result_pos"
+        }
       ]
     },
     {
       "id": "career_promotion_review",
       "pack": "career",
-      "stage": ["youth"],
+      "stage": [
+        "youth"
+      ],
       "title": "ev.career_promotion_review.title",
       "text": "ev.career_promotion_review.text",
       "priority": 10,
       "options": [
-        { "text": "opt.career_promotion_review.a", "conditions": { "attr": { "reputation": { "gte": 55 } } }, "effects": [
-          { "type": "money", "value": 2000 },
-          { "type": "attr", "target": "reputation", "value": 10 },
-          { "type": "flag", "target": "promoted" },
-          { "type": "log", "text": "log.career_promotion_review.a" }
-        ], "audio": "evt_judge_pass"},
-        { "text": "opt.career_promotion_review.a_fail", "conditions": { "attr": { "reputation": { "lt": 55 } } }, "effects": [
-          { "type": "attr", "target": "mood", "value": -8 },
-          { "type": "attr", "target": "intellect", "value": 3 },
-          { "type": "log", "text": "log.career_promotion_review.a_fail" }
-        ], "audio": "evt_judge_fail"},
-        { "text": "opt.career_promotion_review.b", "effects": [
-          { "type": "attr", "target": "mood", "value": 5 },
-          { "type": "log", "text": "log.career_promotion_review.b" }
-        ], "audio": "evt_result_pos"}
+        {
+          "text": "opt.career_promotion_review.a",
+          "conditions": {
+            "attr": {
+              "reputation": {
+                "gte": 55
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "money",
+              "value": 2000
+            },
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": 10
+            },
+            {
+              "type": "flag",
+              "target": "promoted"
+            },
+            {
+              "type": "log",
+              "text": "log.career_promotion_review.a"
+            }
+          ],
+          "audio": "evt_judge_pass"
+        },
+        {
+          "text": "opt.career_promotion_review.a_fail",
+          "conditions": {
+            "attr": {
+              "reputation": {
+                "lt": 55
+              }
+            }
+          },
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -8
+            },
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 3
+            },
+            {
+              "type": "log",
+              "text": "log.career_promotion_review.a_fail"
+            }
+          ],
+          "audio": "evt_judge_fail"
+        },
+        {
+          "text": "opt.career_promotion_review.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "log",
+              "text": "log.career_promotion_review.b"
+            }
+          ],
+          "audio": "evt_result_pos"
+        }
       ]
     },
     {
       "id": "career_night_shift",
       "pack": "career",
-      "stage": ["adult"],
+      "stage": [
+        "adult"
+      ],
       "title": "ev.career_night_shift.title",
       "text": "ev.career_night_shift.text",
-      "conditions": { "age": { "gte": 26, "lte": 50 }, "flag": { "any": ["job_stable", "job_startup", "promoted"] } },
+      "conditions": {
+        "age": {
+          "gte": 26,
+          "lte": 50
+        },
+        "flag": {
+          "any": [
+            "job_stable",
+            "job_startup",
+            "promoted"
+          ]
+        }
+      },
       "weight": 10,
       "once": false,
       "options": [
-        { "text": "opt.career_night_shift.a", "effects": [
-          { "type": "money", "value": 1500 },
-          { "type": "attr", "target": "health", "value": -6 },
-          { "type": "attr", "target": "mood", "value": -4 },
-          { "type": "log", "text": "log.career_night_shift.a" }
-        ], "audio": "evt_result_neg"},
-        { "text": "opt.career_night_shift.b", "effects": [
-          { "type": "attr", "target": "health", "value": 4 },
-          { "type": "attr", "target": "mood", "value": 4 },
-          { "type": "log", "text": "log.career_night_shift.b" }
-        ], "audio": "evt_result_pos"}
+        {
+          "text": "opt.career_night_shift.a",
+          "effects": [
+            {
+              "type": "money",
+              "value": 1500
+            },
+            {
+              "type": "attr",
+              "target": "health",
+              "value": -6
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -4
+            },
+            {
+              "type": "log",
+              "text": "log.career_night_shift.a"
+            }
+          ],
+          "audio": "evt_result_neg"
+        },
+        {
+          "text": "opt.career_night_shift.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "health",
+              "value": 4
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 4
+            },
+            {
+              "type": "log",
+              "text": "log.career_night_shift.b"
+            }
+          ],
+          "audio": "evt_result_pos"
+        }
       ]
     },
     {
       "id": "career_train_program",
       "pack": "career",
-      "stage": ["adult"],
+      "stage": [
+        "adult"
+      ],
       "title": "ev.career_train_program.title",
       "text": "ev.career_train_program.text",
-      "conditions": { "age": { "gte": 30, "lte": 40 } },
+      "conditions": {
+        "age": {
+          "gte": 30,
+          "lte": 40
+        }
+      },
       "weight": 7,
       "options": [
-        { "text": "opt.career_train_program.a", "effects": [
-          { "type": "money", "value": -1500 },
-          { "type": "attr", "target": "intellect", "value": 10 },
-          { "type": "flag", "target": "certified" },
-          { "type": "log", "text": "log.career_train_program.a" }
-        ], "audio": "evt_result_pos"},
-        { "text": "opt.career_train_program.b", "effects": [
-          { "type": "attr", "target": "mood", "value": 3 },
-          { "type": "log", "text": "log.career_train_program.b" }
-        ], "audio": "evt_result_neu"}
+        {
+          "text": "opt.career_train_program.a",
+          "effects": [
+            {
+              "type": "money",
+              "value": -1500
+            },
+            {
+              "type": "attr",
+              "target": "intellect",
+              "value": 10
+            },
+            {
+              "type": "flag",
+              "target": "certified"
+            },
+            {
+              "type": "log",
+              "text": "log.career_train_program.a"
+            }
+          ],
+          "audio": "evt_result_pos"
+        },
+        {
+          "text": "opt.career_train_program.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 3
+            },
+            {
+              "type": "log",
+              "text": "log.career_train_program.b"
+            }
+          ],
+          "audio": "evt_result_neu"
+        }
       ]
     },
     {
       "id": "career_owe_favor",
       "pack": "career",
-      "stage": ["adult"],
+      "stage": [
+        "adult"
+      ],
       "title": "ev.career_owe_favor.title",
       "text": "ev.career_owe_favor.text",
-      "conditions": { "age": { "gte": 32, "lte": 48 }, "flag": { "any": ["job_stable", "job_startup", "promoted"] } },
+      "conditions": {
+        "age": {
+          "gte": 32,
+          "lte": 48
+        },
+        "flag": {
+          "any": [
+            "job_stable",
+            "job_startup",
+            "promoted"
+          ]
+        }
+      },
       "once": true,
       "priority": 5,
       "options": [
-        { "text": "opt.career_owe_favor.a", "effects": [
-          { "type": "attr", "target": "reputation", "value": 8 },
-          { "type": "attr", "target": "fate", "value": 2 },
-          { "type": "flag", "target": "helped_colleague" },
-          { "type": "log", "text": "log.career_owe_favor.a" }
-        ], "audio": "evt_judge_pass"},
-        { "text": "opt.career_owe_favor.b", "effects": [
-          { "type": "money", "value": 1000 },
-          { "type": "attr", "target": "reputation", "value": -5 },
-          { "type": "log", "text": "log.career_owe_favor.b" }
-        ], "audio": "evt_judge_fail"}
+        {
+          "text": "opt.career_owe_favor.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": 8
+            },
+            {
+              "type": "attr",
+              "target": "fate",
+              "value": 2
+            },
+            {
+              "type": "flag",
+              "target": "helped_colleague"
+            },
+            {
+              "type": "log",
+              "text": "log.career_owe_favor.a"
+            }
+          ],
+          "audio": "evt_judge_pass"
+        },
+        {
+          "text": "opt.career_owe_favor.b",
+          "effects": [
+            {
+              "type": "money",
+              "value": 1000
+            },
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": -5
+            },
+            {
+              "type": "log",
+              "text": "log.career_owe_favor.b"
+            }
+          ],
+          "audio": "evt_judge_fail"
+        }
       ]
     },
     {
       "id": "career_industry_winter",
       "pack": "career",
-      "stage": ["adult"],
+      "stage": [
+        "adult"
+      ],
       "title": "ev.career_industry_winter.title",
       "text": "ev.career_industry_winter.text",
-      "conditions": { "age": { "gte": 45, "lte": 55 }, "flag": { "any": ["job_stable", "job_startup", "promoted"] } },
+      "conditions": {
+        "age": {
+          "gte": 45,
+          "lte": 55
+        },
+        "flag": {
+          "any": [
+            "job_stable",
+            "job_startup",
+            "promoted"
+          ]
+        }
+      },
       "priority": 8,
       "once": true,
       "options": [
-        { "text": "opt.career_industry_winter.a", "effects": [
-          { "type": "money", "value": -3000 },
-          { "type": "attr", "target": "mood", "value": -10 },
-          { "type": "flag", "target": "survived_layoff" },
-          { "type": "log", "text": "log.career_industry_winter.a" }
-        ], "audio": "evt_judge_fail"},
-        { "text": "opt.career_industry_winter.b", "effects": [
-          { "type": "flag", "target": "freelancer" },
-          { "type": "attr", "target": "mood", "value": 5 },
-          { "type": "attr", "target": "reputation", "value": -5 },
-          { "type": "log", "text": "log.career_industry_winter.b" }
-        ], "audio": "evt_judge_minor"},
-        { "text": "opt.career_industry_winter.c", "effects": [
-          { "type": "money", "value": 800 },
-          { "type": "attr", "target": "fate", "value": -2 },
-          { "type": "flag", "target": "gray_line" },
-          { "type": "log", "text": "log.career_industry_winter.c" }
-        ], "audio": "evt_result_neg"}
+        {
+          "text": "opt.career_industry_winter.a",
+          "effects": [
+            {
+              "type": "money",
+              "value": -3000
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": -10
+            },
+            {
+              "type": "flag",
+              "target": "survived_layoff"
+            },
+            {
+              "type": "log",
+              "text": "log.career_industry_winter.a"
+            }
+          ],
+          "audio": "evt_judge_fail"
+        },
+        {
+          "text": "opt.career_industry_winter.b",
+          "effects": [
+            {
+              "type": "flag",
+              "target": "freelancer"
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": -5
+            },
+            {
+              "type": "log",
+              "text": "log.career_industry_winter.b"
+            }
+          ],
+          "audio": "evt_judge_minor"
+        },
+        {
+          "text": "opt.career_industry_winter.c",
+          "effects": [
+            {
+              "type": "money",
+              "value": 800
+            },
+            {
+              "type": "attr",
+              "target": "fate",
+              "value": -2
+            },
+            {
+              "type": "flag",
+              "target": "gray_line"
+            },
+            {
+              "type": "log",
+              "text": "log.career_industry_winter.c"
+            }
+          ],
+          "audio": "evt_result_neg"
+        }
       ]
     },
     {
       "id": "career_mentor_young",
       "pack": "career",
-      "stage": ["senior"],
+      "stage": [
+        "senior"
+      ],
       "title": "ev.career_mentor_young.title",
       "text": "ev.career_mentor_young.text",
-      "conditions": { "age": { "gte": 60, "lte": 70 }, "attr": { "reputation": { "gte": 50 } } },
+      "conditions": {
+        "age": {
+          "gte": 60,
+          "lte": 70
+        },
+        "attr": {
+          "reputation": {
+            "gte": 50
+          }
+        }
+      },
       "once": true,
       "options": [
-        { "text": "opt.career_mentor_young.a", "effects": [
-          { "type": "attr", "target": "reputation", "value": 12 },
-          { "type": "attr", "target": "mood", "value": 8 },
-          { "type": "attr", "target": "fate", "value": 2 },
-          { "type": "flag", "target": "mentor_role" },
-          { "type": "log", "text": "log.career_mentor_young.a" }
-        ], "next": "career_legacy_lecture", "audio": "evt_chain_link"},
-        { "text": "opt.career_mentor_young.b", "effects": [
-          { "type": "attr", "target": "mood", "value": 5 },
-          { "type": "log", "text": "log.career_mentor_young.b" }
-        ], "audio": "evt_result_pos"}
+        {
+          "text": "opt.career_mentor_young.a",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": 12
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 8
+            },
+            {
+              "type": "attr",
+              "target": "fate",
+              "value": 2
+            },
+            {
+              "type": "flag",
+              "target": "mentor_role"
+            },
+            {
+              "type": "log",
+              "text": "log.career_mentor_young.a"
+            }
+          ],
+          "next": "career_legacy_lecture",
+          "audio": "evt_chain_link"
+        },
+        {
+          "text": "opt.career_mentor_young.b",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 5
+            },
+            {
+              "type": "log",
+              "text": "log.career_mentor_young.b"
+            }
+          ],
+          "audio": "evt_result_pos"
+        }
       ]
     },
     {
       "id": "career_legacy_lecture",
       "pack": "career",
-      "stage": ["senior"],
+      "stage": [
+        "senior"
+      ],
       "title": "ev.career_legacy_lecture.title",
       "text": "ev.career_legacy_lecture.text",
       "priority": 10,
       "options": [
-        { "text": "opt.confirm", "effects": [
-          { "type": "attr", "target": "reputation", "value": 10 },
-          { "type": "attr", "target": "mood", "value": 10 },
-          { "type": "flag", "target": "public_legacy" },
-          { "type": "log", "text": "log.career_legacy_lecture" }
-        ], "audio": "evt_special_milestone"}
+        {
+          "text": "opt.confirm",
+          "effects": [
+            {
+              "type": "attr",
+              "target": "reputation",
+              "value": 10
+            },
+            {
+              "type": "attr",
+              "target": "mood",
+              "value": 10
+            },
+            {
+              "type": "flag",
+              "target": "public_legacy"
+            },
+            {
+              "type": "log",
+              "text": "log.career_legacy_lecture"
+            }
+          ],
+          "audio": "evt_special_milestone"
+        }
       ]
     }
   ]
