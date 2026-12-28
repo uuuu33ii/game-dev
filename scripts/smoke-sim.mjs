@@ -25,8 +25,8 @@ for(let run=0;run<50;run++){
         s=applyChoice(s,e,opt,'log');
       }
       s=advanceYear(s);
-      if(isNaturalDeath(s)) break;
       const end=checkEnding(s,endings);
+      if(isNaturalDeath(s)) break;
       if(end){stats.endings[end]=(stats.endings[end]||0)+1;stats.ended++;break;}
     }
   }catch(err){stats.errors++;console.error('ERR',err.message);}
