@@ -1,6 +1,7 @@
 :root {
-  --bg: #2b2420; --card: #3a312b; --text: #f0e8df; --sub: #b3a598;
-  --accent: #e8a04c; --up: #4caf50; --down: #f44336;
+  /* 按达芬奇《浮生记_视觉风格设定_v0.1》校准：纸墨浮生 */
+  --bg: #F5F1E8; --card: #ffffff; --text: #2C3E50; --sub: #7f8c8d;
+  --accent: #C0392B; --up: #4caf50; --down: #f44336;
 }
 * { box-sizing: border-box; margin: 0; }
 html, body, #root, .app-root { height: 100%; }
@@ -26,11 +27,11 @@ body { background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, 
 .event-stage { font-size: 12px; color: var(--accent); text-transform: uppercase; }
 .event-title { font-size: 16px; font-weight: 700; margin: 4px 0 12px; }
 .event-options { display: flex; flex-direction: column; gap: 8px; }
-.option-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px; border: 1px solid #55483e; border-radius: 8px; background: transparent; color: var(--text); font-size: 15px; cursor: pointer; }
-.option-btn:active { background: #4a3e35; }
+.option-btn { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 12px; border: 1px solid #d8d2c4; border-radius: 8px; background: #fff; color: var(--text); font-size: 15px; cursor: pointer; }
+.option-btn:active { background: #eee9dd; }
 .opt-preview { font-style: normal; font-size: 12px; color: var(--sub); }
 
-.advance-btn { margin-top: 12px; padding: 16px; font-size: 18px; font-weight: 700; border: none; border-radius: 12px; background: var(--accent); color: #221a14; cursor: pointer; }
+.advance-btn { margin-top: 12px; padding: 16px; font-size: 18px; font-weight: 700; border: none; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; }
 .advance-btn:disabled { opacity: .4; }
 
 .modal-mask { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 24px; }
@@ -42,7 +43,7 @@ body { background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, 
 .ending-msg { color: var(--sub); text-align: center; }
 .ending-timeline { list-style: none; font-size: 13px; color: var(--sub); }
 .attr-summary { display: flex; gap: 12px; font-size: 13px; flex-wrap: wrap; justify-content: center; }
-.primary-btn { padding: 14px 40px; font-size: 17px; font-weight: 700; border: none; border-radius: 12px; background: var(--accent); color: #221a14; cursor: pointer; }
+.primary-btn { padding: 14px 40px; font-size: 17px; font-weight: 700; border: none; border-radius: 12px; background: var(--accent); color: #fff; cursor: pointer; }
 
 .fade-in { animation: rise .25s ease-out; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
