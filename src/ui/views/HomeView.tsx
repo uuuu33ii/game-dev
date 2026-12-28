@@ -1,22 +1,25 @@
 import React from 'react'
-import { useGameStore } from '../store/gameStore'
-import { Toast } from '../modals/ModalHost'
+import { useGameStore, ATTR_LABELS } from '../store/gameStore'
 import { MessageFlow } from '../components/MessageFlow'
 import { AttrBar } from '../components/AttrBar'
-
-const ATTR_LABELS: Record<string, string> = {
-  health: '健康', intelligence: '智力', charm: '魅力',
-  wealth: '财富', happiness: '快乐', physique: '体质',
-}
+import { uiSfx } from '../audio/AudioEngine'
 
 export function HomeView() {
-  const { game, autoSaved, start, advance, choose, clearAutoSaveFlag } = useGameStore()
+  const game = useGameStore((s) => s.game)
+  const name = useGameStore((s) => s.name)
+  const pendingEvent = useGameStore((s) => s.pendingEvent)
+  const autoSaved = useGameStore((s) => s.autoSaved)
+  const start = useGameStore((s) => s.start)
+  const advance = useGameStore((s) => s.advance)
+  const choose = useGameStore((s) => s.choose)
+  const clearAutoSaveFlag = useGameStore((s) => s.clearAutoSaveFlag)
 
   if (!game) {
     return (
       <div className="center-page">
         <h1>浮生记</h1>
-        <input id="name-input" placeholder="你的名字" maxLength={8} />
+        <p className="sub">一局一生，每一次选择都是岔路。</p>
+        <input id="name-input" className="text-input" placeholder="你的名字" maxLength={8} />
         <button className="primary-btn" onClick={() => {
           const el = document.getElementById('name-input') as HTMLInputElement
           start(el.value.trim() || '无名之人')
@@ -30,20 +33,22 @@ export function HomeView() {
   return (
     <div className="home">
       <header className="topbar">
-        <span>{game.name} · {game.age}岁</span>
+        <span>{name} · {game.age}岁</span>
         {autoSaved && <span className="autosave" onAnimationEnd={clearAutoSaveFlag}>💾已自动保存</span>}
       </header>
       <section className="attrs">
-        {Object.entries(game.attrs).map(([k, v]) => (
-          <AttrBar key={k} label={ATTR_LABELS[k] ?? k} value={v} />
+        {Object.entries(game.attributes).map(([k, v]) => (
+          <AttrBar key={k} label={ATTR_LABELS[k] ?? k} value={v} hidden={k === 'fate'} />
         ))}
-        {game.fateHidden && <div className="fate-slot">❔ ???</div>}
       </section>
-      <MessageFlow history={game.history} pendingEvent={game.pendingEvent} onChoose={choose} />
-      <button className="advance-btn" onClick={advance} disabled={!!game.pendingEvent}>
+      <MessageFlow
+        history={game.history}
+        pendingEvent={pendingEvent}
+        onChoose={(i) => { uiSfx.click(); choose(i); uiSfx.eventPop() }}
+      />
+      <button className="advance-btn" onClick={() => { uiSfx.yearAdvance(); advance() }} disabled={!!pendingEvent}>
         ▶ 推进一年
       </button>
-      <Toast msg={autoSaved ? '' : ''} />
     </div>
   )
 }
