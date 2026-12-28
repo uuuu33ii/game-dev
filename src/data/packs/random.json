@@ -1,0 +1,111 @@
+{
+  "pack": "random",
+  "version": 1,
+  "events": [
+    {
+      "id": "random_old_book",
+      "pack": "random",
+      "stage": ["childhood", "teen", "youth", "adult", "senior"],
+      "title": "ev.random_old_book.title",
+      "text": "ev.random_old_book.text",
+      "weight": 4,
+      "options": [
+        { "text": "opt.random_old_book.a", "effects": [
+          { "type": "attr", "target": "intellect", "value": 10 },
+          { "type": "flag", "target": "book_collection" },
+          { "type": "log", "text": "log.random_old_book.a" }
+        ]},
+        { "text": "opt.random_old_book.b", "effects": [
+          { "type": "log", "text": "log.random_old_book.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "random_buzzer_beater",
+      "pack": "random",
+      "stage": ["teen", "youth"],
+      "title": "ev.random_buzzer_beater.title",
+      "text": "ev.random_buzzer_beater.text",
+      "conditions": { "attr": { "health": { "gte": 50 } } },
+      "weight": 5,
+      "options": [
+        { "text": "opt.random_buzzer_beater.a", "effects": [
+          { "type": "attr", "target": "charm", "value": 10 },
+          { "type": "flag", "target": "scout_interest" },
+          { "type": "log", "text": "log.random_buzzer_beater.a" }
+        ]},
+        { "text": "opt.random_buzzer_beater.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "log", "text": "log.random_buzzer_beater.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "random_stray_coin",
+      "pack": "random",
+      "stage": ["youth", "adult"],
+      "title": "ev.random_stray_coin.title",
+      "text": "ev.random_stray_coin.text",
+      "weight": 6,
+      "once": false,
+      "options": [
+        { "text": "opt.random_stray_coin.a", "effects": [
+          { "type": "money", "value": 1 },
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "attr", "target": "fate", "value": 1 },
+          { "type": "log", "text": "log.random_stray_coin.a" }
+        ]},
+        { "text": "opt.random_stray_coin.b", "effects": [
+          { "type": "money", "value": -5 },
+          { "type": "attr", "target": "mood", "value": 10 },
+          { "type": "attr", "target": "fate", "value": 2 },
+          { "type": "log", "text": "log.random_stray_coin.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "random_health_shadow",
+      "pack": "random",
+      "stage": ["adult", "senior"],
+      "title": "ev.random_health_shadow.title",
+      "text": "ev.random_health_shadow.text",
+      "conditions": { "age": { "gte": 45 } },
+      "weight": 5,
+      "priority": 3,
+      "options": [
+        { "text": "opt.random_health_shadow.a", "effects": [
+          { "type": "attr", "target": "health", "value": 5 },
+          { "type": "money", "value": -800 },
+          { "type": "flag", "target": "health_checked" },
+          { "type": "log", "text": "log.random_health_shadow.a" }
+        ]},
+        { "text": "opt.random_health_shadow.b", "effects": [
+          { "type": "flag", "target": "health_risk" },
+          { "type": "log", "text": "log.random_health_shadow.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "random_gray_deal",
+      "pack": "random",
+      "stage": ["adult"],
+      "title": "ev.random_gray_deal.title",
+      "text": "ev.random_gray_deal.text",
+      "priority": 10,
+      "once": true,
+      "options": [
+        { "text": "opt.random_gray_deal.a", "effects": [
+          { "type": "money", "value": 3000 },
+          { "type": "attr", "target": "reputation", "value": -10 },
+          { "type": "flag", "target": "gray_line" },
+          { "type": "log", "text": "log.random_gray_deal.a" }
+        ]},
+        { "text": "opt.random_gray_deal.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 10 },
+          { "type": "attr", "target": "reputation", "value": 5 },
+          { "type": "log", "text": "log.random_gray_deal.b" }
+        ]}
+      ]
+    }
+  ]
+}
