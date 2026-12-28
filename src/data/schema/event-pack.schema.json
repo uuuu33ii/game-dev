@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LifeSim Event Pack",
+  "type": "object",
+  "required": ["pack", "events"],
+  "properties": {
+    "pack": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "内容包名，如 career-doctor" },
+    "version": { "type": "integer" },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/GameEvent" }
+    }
+  },
+  "definitions": {
+    "ConditionExpr": {
+      "type": "object",
+      "properties": {
+        "attr": { "type": "object", "description": "属性门槛 {health: {gte: 50}}，操作符 gte/lte/gt/lt/eq", "additionalProperties": { "$ref": "#/definitions/AttrCond" } },
+        "flag": { "type": "object", "description": "flag 条件 {has: [], not: []}" },
+        "age": { "type": "object", "properties": { "gte": { "type": "integer" }, "lte": { "type": "integer" }, "eq": { "type": "integer" } } },
+        "all": { "type": "array", "items": { "$ref": "#/definitions/ConditionExpr" } },
+        "any": { "type": "array", "items": { "$ref": "#/definitions/ConditionExpr" } },
+        "not": { "$ref": "#/definitions/ConditionExpr" }
+      },
+      "additionalProperties": false
+    },
+    "AttrCond": {
+      "type": "object",
+      "properties": {
+        "gte": { "type": "number" }, "lte": { "type": "number" },
+        "gt": { "type": "number" }, "lt": { "type": "number" }, "eq": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "Effect": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["attr", "flag", "money", "log"] },
+        "target": { "type": "string", "description": "属性名或 flag 名" },
+        "value": { "type": "number" },
+        "op": { "enum": ["add", "set", "mul"], "default": "add" },
+        "text": { "type": "string", "description": "type=log 时的时间线摘要（i18n key）" }
+      }
+    },
+    "EventOption": {
+      "type": "object",
+      "required": ["text", "effects"],
+      "properties": {
+        "text": { "type": "string", "description": "i18n key" },
+        "conditions": { "$ref": "#/definitions/ConditionExpr", "description": "选项可见条件（可选）" },
+        "effects": { "type": "array", "items": { "$ref": "#/definitions/Effect" } },
+        "next": { "type": "string", "description": "连锁事件 id" }
+      }
+    },
+    "GameEvent": {
+      "type": "object",
+      "required": ["id", "stage", "options"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+_[a-z0-9_-]+$", "description": "pack名_事件名" },
+        "pack": { "type": "string" },
+        "stage": { "type": "array", "items": { "enum": ["childhood", "teen", "youth", "adult", "senior"] } },
+        "title": { "type": "string", "description": "i18n key" },
+        "text": { "type": "string", "description": "i18n key" },
+        "conditions": { "$ref": "#/definitions/ConditionExpr" },
+        "priority": { "type": "integer", "default": 0, "description": "越大越优先，同回合只取最高优先级组" },
+        "weight": { "type": "integer", "default": 10 },
+        "once": { "type": "boolean", "default": true },
+        "options": { "type": "array", "items": { "$ref": "#/definitions/EventOption" }, "minItems": 1 }
+      }
+    }
+  }
+}

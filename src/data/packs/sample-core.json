@@ -1,0 +1,63 @@
+{
+  "pack": "sample-core",
+  "version": 1,
+  "events": [
+    {
+      "id": "sample-core_school_exam",
+      "pack": "sample-core",
+      "stage": ["teen"],
+      "title": "ev.school_exam.title",
+      "text": "ev.school_exam.text",
+      "conditions": { "age": { "gte": 12, "lte": 18 } },
+      "weight": 20,
+      "options": [
+        { "text": "opt.study_hard", "effects": [
+          { "type": "attr", "target": "intellect", "value": 5 },
+          { "type": "attr", "target": "mood", "value": -3 },
+          { "type": "log", "text": "log.study_hard" }
+        ]},
+        { "text": "opt.skip_study", "effects": [
+          { "type": "attr", "target": "mood", "value": 4 },
+          { "type": "attr", "target": "intellect", "value": -2 },
+          { "type": "flag", "target": "lazy_student" }
+        ]}
+      ]
+    },
+    {
+      "id": "sample-core_first_job",
+      "pack": "sample-core",
+      "stage": ["youth"],
+      "title": "ev.first_job.title",
+      "text": "ev.first_job.text",
+      "conditions": { "attr": { "intellect": { "gte": 40 } } },
+      "priority": 5,
+      "options": [
+        { "text": "opt.accept_offer", "effects": [
+          { "type": "attr", "target": "money", "value": 2000 },
+          { "type": "flag", "target": "employed" },
+          { "type": "log", "text": "log.first_job" }
+        ]},
+        { "text": "opt.keep_studying", "conditions": { "attr": { "intellect": { "gte": 60 } } }, "effects": [
+          { "type": "attr", "target": "intellect", "value": 6 },
+          { "type": "flag", "target": "grad_school" }
+        ]}
+      ]
+    },
+    {
+      "id": "sample-core_street_encounter",
+      "pack": "sample-core",
+      "stage": ["childhood", "teen", "youth", "adult", "senior"],
+      "title": "ev.street.title",
+      "text": "ev.street.text",
+      "weight": 8,
+      "once": false,
+      "options": [
+        { "text": "opt.help_stranger", "effects": [
+          { "type": "attr", "target": "charm", "value": 3 },
+          { "type": "flag", "target": "kind_reputation" }
+        ]},
+        { "text": "opt.walk_away", "effects": [ { "type": "log", "text": "log.walk_away" } ] }
+      ]
+    }
+  ]
+}
