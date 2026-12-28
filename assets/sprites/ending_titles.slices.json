@@ -1,0 +1,45 @@
+{
+  "atlas": "ending_titles",
+  "size": [
+    640,
+    320
+  ],
+  "slices": {
+    "ending_legend": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 320
+    },
+    "ending_fulfilled": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 320
+    },
+    "ending_hermit": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 320
+    },
+    "ending_regret": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 320
+    },
+    "ending_poor": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 320
+    },
+    "ending_ordinary": {
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 320
+    }
+  }
+}
