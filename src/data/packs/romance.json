@@ -1,0 +1,104 @@
+{
+  "pack": "romance",
+  "version": 1,
+  "events": [
+    {
+      "id": "romance_desk_note",
+      "pack": "romance",
+      "stage": ["teen"],
+      "title": "ev.romance_desk_note.title",
+      "text": "ev.romance_desk_note.text",
+      "conditions": { "age": { "gte": 15, "lte": 17 }, "attr": { "charm": { "gte": 50 } } },
+      "priority": 5,
+      "options": [
+        { "text": "opt.romance_desk_note.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 10 },
+          { "type": "flag", "target": "first_love" },
+          { "type": "log", "text": "log.romance_desk_note.a" }
+        ]},
+        { "text": "opt.romance_desk_note.b", "effects": [
+          { "type": "flag", "target": "unanswered_note" },
+          { "type": "log", "text": "log.romance_desk_note.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "romance_blind_date",
+      "pack": "romance",
+      "stage": ["youth"],
+      "title": "ev.romance_blind_date.title",
+      "text": "ev.romance_blind_date.text",
+      "conditions": { "age": { "gte": 24, "lte": 30 }, "not": { "flag": { "any": ["married", "dating"] } } },
+      "options": [
+        { "text": "opt.romance_blind_date.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "log", "text": "log.romance_blind_date.a" }
+        ]},
+        { "text": "opt.romance_blind_date.b", "effects": [
+          { "type": "log", "text": "log.romance_blind_date.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "romance_subway",
+      "pack": "romance",
+      "stage": ["youth"],
+      "title": "ev.romance_subway.title",
+      "text": "ev.romance_subway.text",
+      "conditions": { "not": { "flag": { "any": ["married", "dating"] } } },
+      "weight": 8,
+      "options": [
+        { "text": "opt.romance_subway.a", "conditions": { "attr": { "charm": { "gte": 60 } } }, "effects": [
+          { "type": "attr", "target": "mood", "value": 8 },
+          { "type": "flag", "target": "dating" },
+          { "type": "log", "text": "log.romance_subway.a" }
+        ]},
+        { "text": "opt.romance_subway.a_fail", "conditions": { "attr": { "charm": { "lt": 60 } } }, "effects": [
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "log", "text": "log.romance_subway.a_fail" }
+        ]},
+        { "text": "opt.romance_subway.b", "effects": [
+          { "type": "log", "text": "log.romance_subway.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "romance_reunion",
+      "pack": "romance",
+      "stage": ["adult"],
+      "title": "ev.romance_reunion.title",
+      "text": "ev.romance_reunion.text",
+      "conditions": { "flag": { "has": ["unanswered_note"] } },
+      "priority": 6,
+      "options": [
+        { "text": "opt.romance_reunion.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 15 },
+          { "type": "flag", "target": "reunion_line" },
+          { "type": "log", "text": "log.romance_reunion.a" }
+        ]},
+        { "text": "opt.romance_reunion.b", "effects": [
+          { "type": "log", "text": "log.romance_reunion.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "romance_anniversary",
+      "pack": "romance",
+      "stage": ["adult"],
+      "title": "ev.romance_anniversary.title",
+      "text": "ev.romance_anniversary.title2",
+      "conditions": { "age": { "gte": 40 }, "flag": { "has": ["married"] } },
+      "options": [
+        { "text": "opt.romance_anniversary.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 15 },
+          { "type": "flag", "target": "couple_new_hobby" },
+          { "type": "log", "text": "log.romance_anniversary.a" }
+        ]},
+        { "text": "opt.romance_anniversary.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -10 },
+          { "type": "log", "text": "log.romance_anniversary.b" }
+        ]}
+      ]
+    }
+  ]
+}
