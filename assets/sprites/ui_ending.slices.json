@@ -1,0 +1,53 @@
+{
+  "atlas": "ui_ending.png",
+  "slices": {
+    "ending_title_plate": {
+      "x": 8,
+      "y": 8,
+      "w": 280,
+      "h": 64
+    },
+    "timeline_line": {
+      "x": 8,
+      "y": 88,
+      "w": 4,
+      "h": 200
+    },
+    "timeline_node_0": {
+      "x": 40,
+      "y": 96,
+      "w": 24,
+      "h": 24
+    },
+    "timeline_node_1": {
+      "x": 40,
+      "y": 136,
+      "w": 24,
+      "h": 24
+    },
+    "timeline_node_2": {
+      "x": 40,
+      "y": 176,
+      "w": 24,
+      "h": 24
+    },
+    "timeline_node_3": {
+      "x": 40,
+      "y": 216,
+      "w": 24,
+      "h": 24
+    },
+    "timeline_node_4": {
+      "x": 40,
+      "y": 256,
+      "w": 24,
+      "h": 24
+    },
+    "btn_replay": {
+      "x": 8,
+      "y": 300,
+      "w": 200,
+      "h": 48
+    }
+  }
+}
