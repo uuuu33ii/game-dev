@@ -1,4 +1,4 @@
-import { newGame, pickEvents, applyChoice, advanceYear, checkEnding, isNaturalDeath, evalCondition } from '.tmp/engine.mjs';
+import { newGame, pickEvents, applyChoice, advanceYear, checkEnding, isNaturalDeath, evalCondition } from '../.tmp/engine.mjs';
 import fs from 'fs';
 // 载入真实 pack
 const packs = ['sample-core','career','school','romance','random'].map(p=>JSON.parse(fs.readFileSync(`src/data/packs/${p}.json`,'utf8')));
