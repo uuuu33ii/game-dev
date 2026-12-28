@@ -1,0 +1,113 @@
+{
+  "pack": "school",
+  "version": 1,
+  "events": [
+    {
+      "id": "school_first_day",
+      "pack": "school",
+      "stage": ["childhood"],
+      "title": "ev.school_first_day.title",
+      "text": "ev.school_first_day.text",
+      "conditions": { "age": { "eq": 6 } },
+      "priority": 8,
+      "options": [
+        { "text": "opt.school_first_day.a", "effects": [
+          { "type": "attr", "target": "intellect", "value": 5 },
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "log", "text": "log.school_first_day.a" }
+        ]},
+        { "text": "opt.school_first_day.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "attr", "target": "health", "value": 1 },
+          { "type": "log", "text": "log.school_first_day.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "school_exam_split",
+      "pack": "school",
+      "stage": ["teen"],
+      "title": "ev.school_exam_split.title",
+      "text": "ev.school_exam_split.text",
+      "conditions": { "age": { "gte": 15, "lte": 16 } },
+      "priority": 8,
+      "options": [
+        { "text": "opt.school_exam_split.a", "conditions": { "attr": { "intellect": { "gte": 65 } } }, "effects": [
+          { "type": "attr", "target": "intellect", "value": 15 },
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "flag", "target": "top_highschool" },
+          { "type": "log", "text": "log.school_exam_split.a" }
+        ]},
+        { "text": "opt.school_exam_split.b", "effects": [
+          { "type": "attr", "target": "intellect", "value": 8 },
+          { "type": "flag", "target": "normal_highschool" },
+          { "type": "log", "text": "log.school_exam_split.b" }
+        ]},
+        { "text": "opt.school_exam_split.c", "effects": [
+          { "type": "attr", "target": "health", "value": 10 },
+          { "type": "attr", "target": "money", "value": 500 },
+          { "type": "flag", "target": "vocational_school" },
+          { "type": "log", "text": "log.school_exam_split.c" }
+        ]}
+      ]
+    },
+    {
+      "id": "school_choice_weekend",
+      "pack": "school",
+      "stage": ["teen"],
+      "title": "ev.school_choice_weekend.title",
+      "text": "ev.school_choice_weekend.text",
+      "conditions": { "age": { "gte": 16, "lte": 18 }, "attr": { "intellect": { "gte": 70 } } },
+      "options": [
+        { "text": "opt.school_choice_weekend.a", "effects": [
+          { "type": "attr", "target": "intellect", "value": 15 },
+          { "type": "attr", "target": "health", "value": -5 },
+          { "type": "flag", "target": "olympiad" },
+          { "type": "log", "text": "log.school_choice_weekend.a" }
+        ]},
+        { "text": "opt.school_choice_weekend.b", "effects": [
+          { "type": "attr", "target": "health", "value": 15 },
+          { "type": "attr", "target": "charm", "value": 5 },
+          { "type": "flag", "target": "basketball_team" },
+          { "type": "log", "text": "log.school_choice_weekend.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "school_gaokao",
+      "pack": "school",
+      "stage": ["youth"],
+      "title": "ev.school_gaokao.title",
+      "text": "ev.school_gaokao.text",
+      "conditions": { "age": { "gte": 18, "lte": 19 }, "flag": { "any": ["top_highschool", "normal_highschool"] } },
+      "priority": 9,
+      "options": [
+        { "text": "opt.confirm", "effects": [
+          { "type": "flag", "target": "gaokao_done" },
+          { "type": "log", "text": "log.school_gaokao" }
+        ]}
+      ]
+    },
+    {
+      "id": "school_parent_meeting",
+      "pack": "school",
+      "stage": ["adult"],
+      "title": "ev.school_parent_meeting.title",
+      "text": "ev.school_parent_meeting.text",
+      "conditions": { "age": { "gte": 38, "lte": 45 }, "flag": { "has": ["has_child"] } },
+      "options": [
+        { "text": "opt.school_parent_meeting.a", "effects": [
+          { "type": "money", "value": -1000 },
+          { "type": "attr", "target": "mood", "value": 10 },
+          { "type": "flag", "target": "close_to_child" },
+          { "type": "log", "text": "log.school_parent_meeting.a" }
+        ]},
+        { "text": "opt.school_parent_meeting.b", "effects": [
+          { "type": "money", "value": -2000 },
+          { "type": "flag", "target": "child_tutor" },
+          { "type": "log", "text": "log.school_parent_meeting.b" }
+        ]}
+      ]
+    }
+  ]
+}

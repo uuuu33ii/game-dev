@@ -1,0 +1,117 @@
+{
+  "pack": "career",
+  "version": 1,
+  "events": [
+    {
+      "id": "career_first_offer",
+      "pack": "career",
+      "stage": ["youth"],
+      "title": "ev.career_first_offer.title",
+      "text": "ev.career_first_offer.text",
+      "conditions": { "age": { "gte": 22, "lte": 24 }, "attr": { "intellect": { "gte": 60 } } },
+      "priority": 8,
+      "weight": 30,
+      "options": [
+        { "text": "opt.career_first_offer.a", "effects": [
+          { "type": "money", "value": 1000 },
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "attr", "target": "reputation", "value": 5 },
+          { "type": "flag", "target": "job_stable" },
+          { "type": "log", "text": "log.career_first_offer.a" }
+        ]},
+        { "text": "opt.career_first_offer.b", "effects": [
+          { "type": "money", "value": -500 },
+          { "type": "flag", "target": "job_startup" },
+          { "type": "log", "text": "log.career_first_offer.b" }
+        ], "next": "career_startup_tide"},
+        { "text": "opt.career_first_offer.c", "effects": [
+          { "type": "flag", "target": "career_civil_exam" },
+          { "type": "log", "text": "log.career_first_offer.c" }
+        ], "next": "career_civil_result"}
+      ]
+    },
+    {
+      "id": "career_startup_tide",
+      "pack": "career",
+      "stage": ["youth"],
+      "title": "ev.career_startup_tide.title",
+      "text": "ev.career_startup_tide.text",
+      "priority": 10,
+      "options": [
+        { "text": "opt.career_startup_tide.a", "effects": [
+          { "type": "money", "value": 2000 },
+          { "type": "attr", "target": "health", "value": -10 },
+          { "type": "log", "text": "log.career_startup_tide.a" }
+        ]},
+        { "text": "opt.career_startup_tide.b", "effects": [
+          { "type": "attr", "target": "reputation", "value": -5 },
+          { "type": "money", "value": 1000 },
+          { "type": "flag", "target": "headhunter_flag" },
+          { "type": "log", "text": "log.career_startup_tide.b" }
+        ]}
+      ]
+    },
+    {
+      "id": "career_civil_result",
+      "pack": "career",
+      "stage": ["youth"],
+      "title": "ev.career_civil_result.title",
+      "text": "ev.career_civil_result.text",
+      "priority": 10,
+      "options": [
+        { "text": "opt.confirm", "effects": [
+          { "type": "money", "value": 1500 },
+          { "type": "attr", "target": "reputation", "value": 20 },
+          { "type": "attr", "target": "mood", "value": 10 },
+          { "type": "flag", "target": "job_civil_servant" },
+          { "type": "log", "text": "log.career_civil_result" }
+        ]}
+      ]
+    },
+    {
+      "id": "career_midlife_corner",
+      "pack": "career",
+      "stage": ["adult"],
+      "title": "ev.career_midlife_corner.title",
+      "text": "ev.career_midlife_corner.text",
+      "conditions": {
+        "age": { "gte": 40, "lte": 45 },
+        "attr": { "reputation": { "lt": 60 } },
+        "flag": { "has": ["employed"] },
+        "not": { "flag": { "has": ["job_civil_servant"] } }
+      },
+      "priority": 6,
+      "options": [
+        { "text": "opt.career_midlife_corner.a", "effects": [
+          { "type": "attr", "target": "mood", "value": -15 },
+          { "type": "log", "text": "log.career_midlife_corner.a" }
+        ]},
+        { "text": "opt.career_midlife_corner.b", "effects": [
+          { "type": "money", "value": -2000 },
+          { "type": "flag", "target": "startup_attempt" },
+          { "type": "log", "text": "log.career_midlife_corner.b" }
+        ]},
+        { "text": "opt.career_midlife_corner.c", "effects": [
+          { "type": "flag", "target": "freelancer" },
+          { "type": "log", "text": "log.career_midlife_corner.c" }
+        ], "next": "random_gray_deal"}
+      ]
+    },
+    {
+      "id": "career_retirement",
+      "pack": "career",
+      "stage": ["senior"],
+      "title": "ev.career_retirement.title",
+      "text": "ev.career_retirement.text",
+      "conditions": { "age": { "gte": 60, "lte": 65 } },
+      "priority": 9,
+      "options": [
+        { "text": "opt.confirm", "effects": [
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "flag", "target": "retired" },
+          { "type": "log", "text": "log.career_retirement" }
+        ]}
+      ]
+    }
+  ]
+}
