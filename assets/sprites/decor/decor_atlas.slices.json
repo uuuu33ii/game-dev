@@ -1,0 +1,29 @@
+{
+  "atlas": "decor_atlas.png",
+  "slices": {
+    "decor_corner": {
+      "x": 0,
+      "y": 0,
+      "w": 384,
+      "h": 384
+    },
+    "decor_divider": {
+      "x": 0,
+      "y": 384,
+      "w": 384,
+      "h": 192
+    },
+    "badge_effect": {
+      "x": 0,
+      "y": 576,
+      "w": 192,
+      "h": 192
+    },
+    "paper_tile": {
+      "x": 0,
+      "y": 768,
+      "w": 512,
+      "h": 512
+    }
+  }
+}
