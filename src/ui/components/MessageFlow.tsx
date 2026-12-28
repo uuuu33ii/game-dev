@@ -8,6 +8,11 @@ const STAGE_LABEL: Record<string, string> = {
   childhood: '童年', teen: '少年', youth: '青年', adult: '中年', senior: '老年',
 }
 
+// 事件情绪 → 头像差分（Schema optional emotion，缺省 neutral）
+function emotionOf(e: GameEvent): string {
+  return (e as any).emotion ?? 'neutral'
+}
+
 export function MessageFlow({ history, pendingEvent, onChoose }: {
   history: TimelineEntry[]
   pendingEvent: GameEvent | null
@@ -28,8 +33,13 @@ export function MessageFlow({ history, pendingEvent, onChoose }: {
       ))}
       {pendingEvent && (
         <div className="event-card fade-in">
-          <div className="event-stage">{pendingEvent.stage.map((s) => STAGE_LABEL[s] ?? s).join('·')}</div>
-          <div className="event-title">{t(pendingEvent.title ?? `ev.${pendingEvent.id}.title`)}</div>
+          <div className="event-head">
+            <div className={`avatar ${emotionOf(pendingEvent)}`} />
+            <div>
+              <div className="event-stage">{pendingEvent.stage.map((s) => STAGE_LABEL[s] ?? s).join('·')}</div>
+              <div className="event-title">{t(pendingEvent.title ?? `ev.${pendingEvent.id}.title`)}</div>
+            </div>
+          </div>
           <p className="event-text">{t(pendingEvent.text ?? `ev.${pendingEvent.id}.text`)}</p>
           <div className="event-options">
             {pendingEvent.options.map((o, i) => (

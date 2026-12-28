@@ -1,0 +1,41 @@
+{
+  "atlas": "icons_endings.png",
+  "slices": {
+    "end_legend": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "end_fulfilled": {
+      "x": 96,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "end_hermit": {
+      "x": 192,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "end_regret": {
+      "x": 288,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "end_poor": {
+      "x": 384,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    },
+    "end_ordinary": {
+      "x": 480,
+      "y": 0,
+      "w": 96,
+      "h": 96
+    }
+  }
+}

@@ -6,11 +6,12 @@ export function EndingView() {
   const game = useGameStore((s) => s.game)
   const ended = useGameStore((s) => s.ended)
   const restart = useGameStore((s) => s.restart)
-  React.useEffect(() => { uiSfx.ending() }, [])
+  React.useEffect(() => { uiSfx.ending(ended.endingId) }, [ended.endingId])
   if (!game || !ended) return null
   const last = game.history.slice(-8)
   return (
     <div className="center-page ending">
+      <div className={`ending-badge badge-${ended.endingId.replace('ending_', '')}`} />
       <h1 className="ending-title">{ended.title}</h1>
       <p className="ending-msg">{ended.message}</p>
       <ul className="ending-timeline">
