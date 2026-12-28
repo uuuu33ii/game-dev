@@ -108,6 +108,116 @@
           { "type": "log", "text": "log.school_parent_meeting.b" }
         ]}
       ]
+    },
+    {
+      "id": "school_sports_meet",
+      "pack": "school",
+      "stage": ["childhood"],
+      "title": "ev.school_sports_meet.title",
+      "text": "ev.school_sports_meet.text",
+      "conditions": { "age": { "gte": 8, "lte": 10 } },
+      "weight": 8,
+      "once": false,
+      "options": [
+        { "text": "opt.school_sports_meet.a", "effects": [
+          { "type": "attr", "target": "health", "value": 8 },
+          { "type": "attr", "target": "charm", "value": 3 },
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "log", "text": "log.school_sports_meet.a" }
+        ], "audio": "evt_result_pos"},
+        { "text": "opt.school_sports_meet.b", "effects": [
+          { "type": "attr", "target": "intellect", "value": 4 },
+          { "type": "attr", "target": "mood", "value": -3 },
+          { "type": "log", "text": "log.school_sports_meet.b" }
+        ], "audio": "evt_result_neg"}
+      ]
+    },
+    {
+      "id": "school_painting_wall",
+      "pack": "school",
+      "stage": ["childhood"],
+      "title": "ev.school_painting_wall.title",
+      "text": "ev.school_painting_wall.text",
+      "conditions": { "age": { "eq": 9 } },
+      "priority": 6,
+      "options": [
+        { "text": "opt.school_painting_wall.a", "effects": [
+          { "type": "attr", "target": "charm", "value": 8 },
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "flag", "target": "art_talent" },
+          { "type": "log", "text": "log.school_painting_wall.a" }
+        ], "audio": "evt_special_talent"},
+        { "text": "opt.school_painting_wall.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "log", "text": "log.school_painting_wall.b" }
+        ], "audio": "evt_result_neg"}
+      ]
+    },
+    {
+      "id": "school_library_habit",
+      "pack": "school",
+      "stage": ["teen"],
+      "title": "ev.school_library_habit.title",
+      "text": "ev.school_library_habit.text",
+      "conditions": { "age": { "gte": 13, "lte": 17 } },
+      "weight": 9,
+      "once": false,
+      "options": [
+        { "text": "opt.school_library_habit.a", "effects": [
+          { "type": "attr", "target": "intellect", "value": 6 },
+          { "type": "attr", "target": "mood", "value": -2 },
+          { "type": "log", "text": "log.school_library_habit.a" }
+        ], "audio": "evt_result_pos"},
+        { "text": "opt.school_library_habit.b", "effects": [
+          { "type": "attr", "target": "health", "value": 4 },
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "log", "text": "log.school_library_habit.b" }
+        ], "audio": "evt_result_pos"}
+      ]
+    },
+    {
+      "id": "school_class_president",
+      "pack": "school",
+      "stage": ["teen"],
+      "title": "ev.school_class_president.title",
+      "text": "ev.school_class_president.text",
+      "conditions": { "age": { "gte": 13, "lte": 14 }, "attr": { "charm": { "gte": 45 } } },
+      "once": true,
+      "options": [
+        { "text": "opt.school_class_president.a", "effects": [
+          { "type": "attr", "target": "charm", "value": 10 },
+          { "type": "attr", "target": "reputation", "value": 5 },
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "flag", "target": "class_leader" },
+          { "type": "log", "text": "log.school_class_president.a" }
+        ], "audio": "evt_judge_minor"},
+        { "text": "opt.school_class_president.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "attr", "target": "intellect", "value": 3 },
+          { "type": "log", "text": "log.school_class_president.b" }
+        ], "audio": "evt_result_pos"}
+      ]
+    },
+    {
+      "id": "school_graduation_speech",
+      "pack": "school",
+      "stage": ["youth"],
+      "title": "ev.school_graduation_speech.title",
+      "text": "ev.school_graduation_speech.text",
+      "conditions": { "age": { "gte": 18, "lte": 19 }, "flag": { "has": ["gaokao_done"] } },
+      "priority": 7,
+      "options": [
+        { "text": "opt.school_graduation_speech.a", "effects": [
+          { "type": "attr", "target": "charm", "value": 6 },
+          { "type": "attr", "target": "mood", "value": 8 },
+          { "type": "attr", "target": "fate", "value": 2 },
+          { "type": "log", "text": "log.school_graduation_speech.a" }
+        ], "audio": "evt_special_milestone"},
+        { "text": "opt.school_graduation_speech.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "log", "text": "log.school_graduation_speech.b" }
+        ], "audio": "evt_result_pos"}
+      ]
     }
   ]
 }
