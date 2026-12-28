@@ -20,9 +20,13 @@ export interface Effect {
   text?: string;
 }
 
+export type Emotion = "neutral" | "hesitate" | "joy" | "sad" | "worried"; // M3 冻结：五枚举，与 portraits 图集/BGM 映射一致
+
 export interface EventOption {
   text: string;
   audio?: string; // 可选音效 key（导演规范：ui_click 等），播放器按 key 表解析
+  emotion?: Emotion; // 事件情绪标注（缺省 neutral），驱动头像差分与 BGM 切换
+  scene?: string; // 可选场景差分（M3 首批合法值：report_card），渲染层按图集存在性回退默认卡面
   conditions?: ConditionExpr;
   effects: Effect[];
   next?: string;

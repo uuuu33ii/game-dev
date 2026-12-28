@@ -87,3 +87,8 @@ interface EventOption {
 - M1（第1天）：engine 核心 + Schema + 20 个示例事件跑通"年年推进+多结局"最小闭环
 - M2（第2天）：UI 三级分层全界面 + 弹窗栈 + 存档多槽
 - M3（第3天）：内容扩充至 100+ 事件、数值平衡、构建产物推送手机实测
+
+## 附录：M3 Schema 增量（v1.1，2026-12-28 冻结）
+- `Emotion` 五枚举：neutral / hesitate / joy / sad / worried（缺省 neutral）。禁用六值扩展（tense/warm/surprise 已否决）。
+- `EventOption.scene?: string`：场景差分，M3 首批合法值仅 `report_card`；渲染层"图集有切片则用差分，否则回退默认卡面"。
+- 结局门槛 M3 目标：legend 55/65、fulfilled 250~300（冒烟定值）、hermit 400、regret health≤25、downfall money≤5 且 mood≤30。以 200 局冒烟分布为准回调（平凡 ≤40%，其余各 8%~15%）。
