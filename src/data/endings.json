@@ -1,0 +1,11 @@
+{
+  "endings": [
+    { "id": "ending_legend", "priority": 1, "conditions": { "attr": { "intellect": { "gte": 60 }, "charm": { "gte": 55 } }, "flag": { "has": ["employed"] } } },
+    { "id": "ending_fulfilled", "priority": 2, "conditions": { "attr": { "mood": { "gte": 55 }, "money": { "gte": 150 } } } },
+    { "id": "ending_hermit", "priority": 3, "conditions": { "attr": { "fate": { "gte": 70 } } } },
+    { "id": "ending_regret", "priority": 4, "conditions": { "attr": { "health": { "lte": 25 } } } },
+    { "id": "ending_downfall", "priority": 5, "conditions": { "attr": { "money": { "lte": 5 }, "mood": { "lte": 30 } } } },
+    { "id": "ending_ordinary", "priority": 99, "conditions": {} }
+  ],
+  "note": "门槛基于冒烟测试 50 局属性成长区间（智识典型终值 40~65）反推，M2 扩容后随 ending_thresholds 表迭代"
+}
