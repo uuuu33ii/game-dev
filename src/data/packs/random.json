@@ -106,6 +106,214 @@
           { "type": "log", "text": "log.random_gray_deal.b" }
         ]}
       ]
+    },
+    {
+      "id": "random_rain_day",
+      "pack": "random",
+      "stage": ["childhood", "teen", "youth", "adult", "senior"],
+      "title": "ev.random_rain_day.title",
+      "text": "ev.random_rain_day.text",
+      "weight": 6,
+      "once": false,
+      "options": [
+        { "text": "opt.random_rain_day.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 6 },
+          { "type": "attr", "target": "fate", "value": 1 },
+          { "type": "log", "text": "log.random_rain_day.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.random_rain_day.b", "effects": [
+          { "type": "attr", "target": "health", "value": 2 },
+          { "type": "attr", "target": "mood", "value": -2 },
+          { "type": "log", "text": "log.random_rain_day.b" }
+        ], "emotion": "neutral", "audio": "evt_result_neu"}
+      ]
+    },
+    {
+      "id": "random_night_run",
+      "pack": "random",
+      "stage": ["youth", "adult"],
+      "title": "ev.random_night_run.title",
+      "text": "ev.random_night_run.text",
+      "weight": 7,
+      "once": false,
+      "options": [
+        { "text": "opt.random_night_run.a", "effects": [
+          { "type": "attr", "target": "health", "value": 7 },
+          { "type": "attr", "target": "mood", "value": 4 },
+          { "type": "log", "text": "log.random_night_run.a" }
+        ], "emotion": "neutral", "audio": "evt_result_pos"},
+        { "text": "opt.random_night_run.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "log", "text": "log.random_night_run.b" }
+        ], "emotion": "neutral", "audio": "evt_result_neu"}
+      ]
+    },
+    {
+      "id": "random_volunteer",
+      "pack": "random",
+      "stage": ["youth", "adult", "senior"],
+      "title": "ev.random_volunteer.title",
+      "text": "ev.random_volunteer.text",
+      "weight": 6,
+      "once": false,
+      "options": [
+        { "text": "opt.random_volunteer.a", "effects": [
+          { "type": "attr", "target": "reputation", "value": 6 },
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "attr", "target": "fate", "value": 1 },
+          { "type": "log", "text": "log.random_volunteer.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.random_volunteer.b", "effects": [
+          { "type": "log", "text": "log.random_volunteer.b" }
+        ], "emotion": "neutral", "audio": "evt_result_neu"}
+      ]
+    },
+    {
+      "id": "random_investment_call",
+      "pack": "random",
+      "stage": ["adult"],
+      "title": "ev.random_investment_call.title",
+      "text": "ev.random_investment_call.text",
+      "conditions": { "age": { "gte": 30, "lte": 60 }, "attr": { "money": { "gte": 5000 } } },
+      "weight": 5,
+      "once": false,
+      "options": [
+        { "text": "opt.random_investment_call.a", "conditions": { "attr": { "intellect": { "gte": 70 } } }, "effects": [
+          { "type": "money", "value": 3000 },
+          { "type": "log", "text": "log.random_investment_call.a_win" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.random_investment_call.a_fail", "conditions": { "attr": { "intellect": { "lt": 70 } } }, "effects": [
+          { "type": "money", "value": -2500 },
+          { "type": "attr", "target": "mood", "value": -8 },
+          { "type": "log", "text": "log.random_investment_call.a_lose" }
+        ], "emotion": "worried", "audio": "evt_judge_fail"},
+        { "text": "opt.random_investment_call.b", "effects": [
+          { "type": "log", "text": "log.random_investment_call.b" }
+        ], "emotion": "hesitate", "audio": "evt_result_neu"}
+      ]
+    },
+    {
+      "id": "random_old_friend_call",
+      "pack": "random",
+      "stage": ["adult", "senior"],
+      "title": "ev.random_old_friend_call.title",
+      "text": "ev.random_old_friend_call.text",
+      "weight": 6,
+      "once": false,
+      "options": [
+        { "text": "opt.random_old_friend_call.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 8 },
+          { "type": "attr", "target": "fate", "value": 1 },
+          { "type": "log", "text": "log.random_old_friend_call.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.random_old_friend_call.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -3 },
+          { "type": "log", "text": "log.random_old_friend_call.b" }
+        ], "emotion": "sad", "audio": "evt_result_neg"}
+      ]
+    },
+    {
+      "id": "random_garden",
+      "pack": "random",
+      "stage": ["senior"],
+      "title": "ev.random_garden.title",
+      "text": "ev.random_garden.text",
+      "weight": 8,
+      "once": false,
+      "options": [
+        { "text": "opt.random_garden.a", "effects": [
+          { "type": "attr", "target": "health", "value": 5 },
+          { "type": "attr", "target": "mood", "value": 6 },
+          { "type": "log", "text": "log.random_garden.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.random_garden.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 3 },
+          { "type": "attr", "target": "fate", "value": 1 },
+          { "type": "log", "text": "log.random_garden.b" }
+        ], "emotion": "neutral", "audio": "evt_result_neu"}
+      ]
+    },
+    {
+      "id": "random_hobby_class",
+      "pack": "random",
+      "stage": ["teen", "youth", "adult"],
+      "title": "ev.random_hobby_class.title",
+      "text": "ev.random_hobby_class.text",
+      "weight": 7,
+      "once": false,
+      "options": [
+        { "text": "opt.random_hobby_class.a", "effects": [
+          { "type": "money", "value": -800 },
+          { "type": "attr", "target": "charm", "value": 6 },
+          { "type": "attr", "target": "mood", "value": 5 },
+          { "type": "log", "text": "log.random_hobby_class.a" }
+        ], "emotion": "joy", "audio": "evt_result_pos"},
+        { "text": "opt.random_hobby_class.b", "effects": [
+          { "type": "attr", "target": "mood", "value": -2 },
+          { "type": "log", "text": "log.random_hobby_class.b" }
+        ], "emotion": "neutral", "audio": "evt_result_neu"}
+      ]
+    },
+    {
+      "id": "random_lucky_windfall",
+      "pack": "random",
+      "stage": ["youth", "adult", "senior"],
+      "title": "ev.random_lucky_windfall.title",
+      "text": "ev.random_lucky_windfall.text",
+      "conditions": { "attr": { "fate": { "gte": 8 } } },
+      "priority": 6,
+      "weight": 4,
+      "once": false,
+      "options": [
+        { "text": "opt.confirm", "effects": [
+          { "type": "money", "value": 4000 },
+          { "type": "attr", "target": "mood", "value": 10 },
+          { "type": "attr", "target": "fate", "value": -3 },
+          { "type": "log", "text": "log.random_lucky_windfall" }
+        ], "emotion": "joy", "audio": "evt_special_windfall"}
+      ]
+    },
+    {
+      "id": "random_flu",
+      "pack": "random",
+      "stage": ["childhood", "teen", "youth", "adult", "senior"],
+      "title": "ev.random_flu.title",
+      "text": "ev.random_flu.text",
+      "weight": 5,
+      "once": false,
+      "priority": 3,
+      "options": [
+        { "text": "opt.random_flu.a", "effects": [
+          { "type": "money", "value": -300 },
+          { "type": "attr", "target": "health", "value": 5 },
+          { "type": "log", "text": "log.random_flu.a" }
+        ], "emotion": "worried", "audio": "evt_result_neu"},
+        { "text": "opt.random_flu.b", "effects": [
+          { "type": "attr", "target": "health", "value": -8 },
+          { "type": "attr", "target": "mood", "value": -5 },
+          { "type": "log", "text": "log.random_flu.b" }
+        ], "emotion": "sad", "audio": "evt_result_neg"}
+      ]
+    },
+    {
+      "id": "random_star_wish",
+      "pack": "random",
+      "stage": ["childhood", "teen"],
+      "title": "ev.random_star_wish.title",
+      "text": "ev.random_star_wish.text",
+      "weight": 5,
+      "once": false,
+      "options": [
+        { "text": "opt.random_star_wish.a", "effects": [
+          { "type": "attr", "target": "mood", "value": 6 },
+          { "type": "attr", "target": "fate", "value": 2 },
+          { "type": "log", "text": "log.random_star_wish.a" }
+        ], "emotion": "joy", "audio": "evt_special_wish"},
+        { "text": "opt.random_star_wish.b", "effects": [
+          { "type": "attr", "target": "mood", "value": 2 },
+          { "type": "log", "text": "log.random_star_wish.b" }
+        ], "emotion": "neutral", "audio": "evt_result_neu"}
+      ]
     }
   ]
 }
